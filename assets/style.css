@@ -95,7 +95,7 @@ footer {
     flex-direction: column;
     min-height: calc(100% - 56px);
     box-sizing: border-box;
-    padding: 0 1rem 10px !important;
+    padding: 0 1rem 30px !important;
 }
 
 [data-testid="stSidebarHeader"] {

@@ -784,7 +784,7 @@ def main():
 
     page = st.session_state.page
     if page != "chat" or st.session_state.messages:
-        st.session_state.pop("featured_event_keys", None)
+        st.session_state.pop("featured_visit", None)
 
     if page == "login" and DEMO_LOGIN:
         st.subheader("데모 로그인")

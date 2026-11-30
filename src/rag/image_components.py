@@ -1,8 +1,11 @@
 import html
 import logging
+import unicodedata
+from hashlib import sha256
 from io import BytesIO
-from random import sample
+from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import requests
 import streamlit as st
@@ -26,6 +29,11 @@ MAX_PIXELS = 16_000_000
 POSTER_SIZE = (600, 800)
 FEATURED_COUNT = 6
 FEATURED_POOL_SIZE = 36
+
+featured_rotation = st.components.v2.component(
+    "culturelink_featured_rotation",
+    js=Path(__file__).with_name("featured_rotation.js").read_text(encoding="utf-8"),
+)
 
 FALLBACK_ICONS = {
     "전시/미술": "🎨",
@@ -375,25 +383,36 @@ def render_poster(source):
 
 def render_featured_events():
 
-    pool = {row["event_key"]: row for row in load_featured_events()}
-    keys = st.session_state.get("featured_event_keys")
-    if not keys or any(key not in pool for key in keys):
-        previous = st.session_state.get("previous_featured_event_keys", ())
-        fresh = [key for key in pool if key not in previous]
-        keys = sample(fresh, min(FEATURED_COUNT, len(fresh)))
-        remaining = [key for key in previous if key in pool]
-        keys.extend(sample(remaining, min(FEATURED_COUNT - len(keys), len(remaining))))
-        st.session_state.featured_event_keys = keys
-        st.session_state.previous_featured_event_keys = keys
+    pool = {}
+    for row in load_featured_events():
+        title = unicodedata.normalize("NFKC", row["title"]).casefold()
+        title_key = sha256("".join(title.split()).encode("utf-8")).hexdigest()
+        pool.setdefault(title_key, row)
 
-    events = [pool[key] for key in keys]
-
-    if not events:
+    if not pool:
         st.caption(
             "지금 표시할 추천 행사가 없어요. "
             "검색창이나 둘러보기를 이용해주세요."
         )
         return
+
+    if "featured_visit" not in st.session_state:
+        st.session_state.featured_visit = uuid4().hex
+    visit = st.session_state.featured_visit
+    result = featured_rotation(
+        data={"visit": visit, "candidates": list(pool), "count": FEATURED_COUNT},
+        default={"selection": None},
+        on_selection_change=lambda: None,
+        key="culturelink_featured_rotation",
+    )
+    selection = result.selection
+    if not isinstance(selection, dict) or selection.get("visit") != visit:
+        return
+    keys = selection.get("keys")
+    if not isinstance(keys, list):
+        return
+    unique_keys = dict.fromkeys(key for key in keys if isinstance(key, str))
+    events = [pool[key] for key in unique_keys if key in pool][:FEATURED_COUNT]
 
     st.divider()
 

@@ -86,7 +86,7 @@ def render_history(open_archive):
     archives = st.session_state.archives
 
     with st.container(
-        height=280,
+        height=260,
         border=False,
         key="cl_sidebar_history"
     ):
