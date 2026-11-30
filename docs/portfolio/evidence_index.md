@@ -1,0 +1,18 @@
+# 성과별 증적 인덱스
+
+원본 열의 파일명은 로컬 `docs/profiling/`을 기준으로 한다. 원본, 백업, 런타임 출력은 로컬 Git 제외 경로에 보존한다. 코드와 테스트는 검증 방법의 근거로, 실행 결과는 보고서와 아키텍처 기록으로 인용한다.
+
+| ID | 검증 범위 | 코드·공개 문서 | 로컬 원본 |
+| --- | --- | --- | --- |
+| E01 | 서울 API 수집, 프로파일링, Bronze 적재·재처리 | [수집 코드](../../src/ingestion/), [복구 테스트](../../tests/test_collection_recovery.py) | `collection_v2_report.txt`, `seoul_initial_profile.txt`, `bronze_v2_idempotency_report.txt` |
+| E02 | 표준화·품질 격리·Silver MERGE·Gold 마트 | [품질 코드](../../src/quality/), [변환 코드](../../src/transformation/), [SQL](../../sql/ddl/) | `standardization_v2_report.txt`, `quarantine_v2_report.txt`, `silver_merge_test_report.txt`, `gold_recommendation_report.txt` |
+| E03 | 배치 재시도, 재실행 및 단일 실행 시간 | [배치 설계](../architecture/day3_batch_orchestration.md), [배치 DAG](../../airflow/dags/cultureflow_bronze_silver.py) | `day3_final_validation.txt`, `silver_v3_success_report.txt`, `silver_v3_stale_batch_report.txt` |
+| E04 | CDC 재실행, 체크포인트 복구와 MySQL–Silver–Gold 정합성 | [CDC 설계](../architecture/day4_cdc_pipeline.md), [스트리밍 코드](../../src/streaming/), [CDC DAG](../../airflow/dags/cultureflow_cdc_pipeline.py) | `cdc_commit_recovery_test_v2.txt`, `mysql_silver_reconciliation.txt`, `gold_cdc_reconciliation.txt`, `airflow_cdc_scheduled_test.txt` |
+| E05 | 증분 벡터 인덱싱, 재실행, RAG 및 사용자 기능 | [RAG 설계](../architecture/day5_rag_service.md), [증분 동기화](../../src/rag/sync_gold_events.py) | `day5_completion_report.json`, `vector_runner_replay_report.json`, `vector_dag_e2e_report.json`, `rag_full_regression_report.json`, `user_service_full_regression_report.json` |
+| E06 | 합성 행동 기반 개인화와 응답 검증 | [랭커](../../src/rag/personalized_ranker.py), [응답 검증기](../../src/rag/response_validator.py) | `feedback_loop_final_report.json`, `personalization_feedback_report.json`, `response_validator_test.txt` |
+| E07 | Iceberg 카탈로그 백업, 격리 복원, 볼륨 마이그레이션 | [백업 코드](../../scripts/backup/), [마이그레이션 코드](../../scripts/maintenance/), [Compose](../../docker-compose.yml) | `catalog_persistence_inventory.json`, `catalog_backup_report.json`, `catalog_restore_report.json`, `catalog_migration_final_report.json`. 백업 실물은 로컬 `data/backups/catalog/` |
+| E08 | 로컬 포트 정책, 민감정보 검사 및 자원 관측 | [운영 코드](../../scripts/monitoring/), [자원 정책](../../config/monitoring/resource_policy.json) | `network_security_v2_report.json`, `secret_exposure_v2_report.json`, `resource_profile_report.json`, `operations_v2_final_report.json` |
+| E09 | CultureLink 컨테이너와 RAG·시간 조건 검증 | [서비스 Compose](../../docker-compose.culturelink.yml), [날짜 해석](../../src/rag/temporal_parser.py) | `culturelink_deployment_resume_report.json`, `container_rag_e2e_report.json`, `temporal_v2_deployment_report.json` |
+| E10 | 컨테이너 인증·채팅·즐겨찾기·행동과 운영 통합 | [인증 E2E](../../tests/test_container_auth_e2e.py), [피드백 E2E](../../tests/test_container_feedback_e2e.py) | `container_auth_e2e_report.json`, `container_chat_favorite_e2e_report.json`, `container_feedback_e2e_report.json`, `container_e2e_final_report.json`, `task052_completion_report.json` |
+| E11 | UI v2 로컬 배포와 체크 범위 | [UI 코드](../../src/rag/ui/), [배포 코드](../../scripts/deployment/deploy_ui_v2.py) | `ui_final_v2_report.json`, `ui_v2_deployment_report.json` |
+| E12 | 최초 GitHub 게시 | Git 커밋 `09f12d1095cd2b12e7ea74cb24206a5096640c64` | 원격 `refs/heads/main`과 로컬 HEAD 대조 기록 |

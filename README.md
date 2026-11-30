@@ -66,3 +66,7 @@ bash scripts/cultureflow.sh status
 ## 기존 검증 기록
 
 개발 환경에서 RAG 회귀 테스트 파일 8/8, 사용자 서비스 회귀 테스트 파일 13/13, 최종 벡터 DAG E2E 테스트 12/12를 기록했습니다. Gold 추천 행사 232건과 Qdrant 포인트 232개의 정합성 및 동일 배치 재실행도 검증했습니다. DAG 결과는 수동 실행 기록입니다. [RAG 통합 테스트 기록](docs/architecture/day5_rag_service.md#10-통합-테스트-및-실측-성과)
+
+## 개발 이력과 포트폴리오
+
+DAY 1~6의 개발 이력과 검증 범위, 실제 측정값과 문제 해결 사례는 [포트폴리오 문서](docs/portfolio/project_overview.md)에 정리했습니다. 새 작업의 기록 방법은 [개발 일지 관리](docs/development/README.md)를 참고하세요.
