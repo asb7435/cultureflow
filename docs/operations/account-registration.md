@@ -4,6 +4,6 @@
 
 기존 MySQL 인스턴스에 새 애플리케이션 이미지를 적용하기 전에 [프로필 생성 DDL](../../sql/ddl/mysql/004_create_auth_account_profiles.sql)을 실행한다. 적용한 DDL은 다시 실행할 수 있다. 빈 데이터베이스에서는 MySQL DDL을 번호순으로 적용한다. 일반 서비스 컨테이너에서는 `CULTURELINK_GUEST_ONLY`와 `CULTURELINK_DEMO_LOGIN`을 끈다. 공개 데모 Compose는 기본적으로 데모 로그인을 사용한다. 실제 가입을 승인한 배포는 로컬 환경 파일에서 두 플래그를 모두 `0`으로 지정한다. 가입은 로그인 화면의 회원가입 링크에서 시작한다.
 
-현재 로그인은 기존 Argon2id 암호 해시와 로그인 실패 제한을 사용한다. 이메일 소유권 확인과 비밀번호 재설정은 구현 범위에 포함되지 않았다.
+현재 로그인은 기존 Argon2id 암호 해시와 로그인 실패 제한을 사용한다. 비밀번호 재설정은 [운영 안내](password-recovery.md)를 따른다. 이메일 소유권 확인은 별도 기능이며 미구현이다.
 
 홈 하단 제작자 표기는 `CULTURELINK_PRODUCER_NAME`과 `CULTURELINK_PRODUCER_EMAIL`에 설정한다. 공개할 이름·이메일 값은 배포 환경에서 관리한다.

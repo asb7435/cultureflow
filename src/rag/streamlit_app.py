@@ -759,6 +759,9 @@ def main():
 
     initialize_auth()
 
+    if st.query_params.get("reset_token"):
+        st.session_state.page = "login"
+
     validate_session()
 
     initialize_chat_storage()

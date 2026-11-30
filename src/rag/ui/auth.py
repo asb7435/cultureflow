@@ -33,7 +33,13 @@ ERROR_MESSAGES = {
 
     "INVALID_CREDENTIALS":
         "로그인할 수 없습니다. "
-        "입력 정보를 확인하거나 잠시 후 다시 시도해주세요."
+        "입력 정보를 확인하거나 잠시 후 다시 시도해주세요.",
+
+    "INVALID_RESET_TOKEN":
+        "비밀번호 재설정 링크가 만료되었거나 이미 사용되었습니다.",
+
+    "PASSWORD_RESET_NOT_CONFIGURED":
+        "비밀번호 찾기 이메일 설정이 아직 완료되지 않았습니다."
 }
 
 
@@ -103,6 +109,14 @@ def render_login():
             width="stretch",
             on_click=submit_login,
         )
+
+    st.button(
+        "비밀번호를 잊으셨나요?",
+        key="show_password_reset",
+        type="tertiary",
+        on_click=set_mode,
+        args=("password_reset_request",)
+    )
 
     st.button(
         "아직 계정이 없으신가요? 회원가입",
@@ -237,8 +251,82 @@ def render_signup():
     )
 
 
+def render_password_reset_request():
+    st.subheader("비밀번호 찾기")
+    st.caption("가입한 이메일로 비밀번호 재설정 링크를 보내드려요.")
+    with st.form("culturelink_password_reset_request"):
+        email = st.text_input(
+            "이메일", placeholder="name@example.com", max_chars=254,
+            key="password_reset_email"
+        )
+        submitted = st.form_submit_button(
+            "재설정 링크 보내기", type="primary", width="stretch"
+        )
+    if submitted:
+        try:
+            SecureAuthService().request_password_reset(email)
+        except AuthError as error:
+            st.error(ERROR_MESSAGES.get(str(error), "요청을 처리할 수 없습니다."))
+        except Exception as error:
+            LOGGER.warning("Password reset request failed: %s", type(error).__name__)
+            st.error("이메일 요청을 처리하지 못했습니다. 잠시 후 다시 시도해주세요.")
+        else:
+            st.session_state.auth_notice = (
+                "가입된 이메일이라면 재설정 메일을 요청했습니다. "
+                "받지 못했다면 잠시 후 다시 요청해주세요."
+            )
+            st.session_state.auth_mode = "login"
+            st.rerun()
+    st.button(
+        "로그인으로 돌아가기", key="reset_back_login", type="tertiary",
+        on_click=set_mode, args=("login",)
+    )
+
+
+def render_password_reset_form():
+    st.subheader("새 비밀번호 설정")
+    st.caption("새 비밀번호는 8~20자로 입력해주세요.")
+    with st.form("culturelink_password_reset"):
+        password = st.text_input(
+            "새 비밀번호", type="password", max_chars=128,
+            key="reset_new_password"
+        )
+        confirmation = st.text_input(
+            "새 비밀번호 확인", type="password", max_chars=128,
+            key="reset_password_confirmation"
+        )
+        submitted = st.form_submit_button(
+            "비밀번호 변경", type="primary", width="stretch"
+        )
+    if submitted:
+        if password != confirmation:
+            st.error("비밀번호가 일치하지 않습니다.")
+        else:
+            token = st.session_state.get("password_reset_token", "")
+            try:
+                SecureAuthService().reset_password(token, password)
+            except AuthError as error:
+                st.error(ERROR_MESSAGES.get(str(error), "비밀번호를 변경할 수 없습니다."))
+            except Exception as error:
+                LOGGER.warning("Password reset failed: %s", type(error).__name__)
+                st.error("비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해주세요.")
+            else:
+                st.session_state.pop("password_reset_token", None)
+                st.session_state.auth_mode = "login"
+                st.session_state.auth_login_error = None
+                st.session_state.auth_notice = "비밀번호를 변경했습니다. 새 비밀번호로 로그인해주세요."
+                st.query_params.clear()
+                st.rerun()
+
+
 def render_auth():
-    if current_user():
+    reset_token = st.query_params.get("reset_token")
+    if reset_token:
+        st.session_state.password_reset_token = reset_token
+        st.session_state.auth_mode = "password_reset"
+        st.query_params.clear()
+
+    if current_user() and not st.session_state.get("password_reset_token"):
         go_home()
         st.rerun()
 
@@ -263,6 +351,12 @@ def render_auth():
 
         if st.session_state.auth_mode == "signup":
             render_signup()
+
+        elif st.session_state.auth_mode == "password_reset_request":
+            render_password_reset_request()
+
+        elif st.session_state.auth_mode == "password_reset":
+            render_password_reset_form()
 
         else:
             render_login()

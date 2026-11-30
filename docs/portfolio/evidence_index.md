@@ -28,3 +28,4 @@
 | E22 | 공개 회원가입, 비밀번호 정책 및 브라우저 로그인 | [공개 가입 일지](../development/AUTH-003.md) | `development/AUTH-003-t77lrz_z/`, `development/AUTH-003-fyeo03j5/` |
 | E23 | 모바일 로그인 실패 후 재입력 | [로그인 일지](../development/AUTH-004.md) | `development/AUTH-004-1e3gv46x/` |
 | E24 | 홈 추천 버튼·프롬프트 순서와 제작자 표기 | [홈 UI 일지](../development/UI-005.md) | `development/UI-005-0zjo09ee/` |
+| E25 | 비밀번호 재설정 토큰 보안·발급 제한·해시 변경 경로 | [재설정 코드](../../src/rag/secure_auth_service.py), [회귀 테스트](../../tests/test_password_reset_service.py), [작업 일지](../development/AUTH-006.md) | `development/AUTH-006-*/` (SMTP/DB 경계 모의 테스트) |
