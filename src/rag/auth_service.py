@@ -1,5 +1,7 @@
 import re
 import secrets
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from argon2 import PasswordHasher
 from argon2.low_level import Type
@@ -105,6 +107,22 @@ def validate_password(password):
     return password
 
 
+def validate_birth_date(value):
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            value = date.fromisoformat(value)
+        except ValueError:
+            raise AuthError("INVALID_BIRTH_DATE") from None
+
+    if (
+        type(value) is not date
+        or value.year < 1000
+        or value > datetime.now(ZoneInfo("Asia/Seoul")).date()
+    ):
+        raise AuthError("INVALID_BIRTH_DATE")
+    return value
+
+
 def verify_password(stored_hash, password):
 
     try:
@@ -129,7 +147,9 @@ class AuthService:
         self,
         name,
         email,
-        password
+        password,
+        *,
+        birth_date=None,
     ):
 
         name = validate_name(name)
@@ -137,6 +157,11 @@ class AuthService:
         email = normalize_email(email)
 
         password = validate_password(password)
+
+        if birth_date is not None:
+            birth_date = validate_birth_date(birth_date)
+
+        display_name = name if birth_date is None else "컬처링크 회원"
 
         password_hash = (
             PASSWORD_HASHER.hash(password)
@@ -157,7 +182,7 @@ class AuthService:
                         )
                         VALUES (%s, NULL, TRUE)
                         """,
-                        (name,)
+                        (display_name,)
                     )
 
                     user_id = cursor.lastrowid
@@ -177,6 +202,15 @@ class AuthService:
                             password_hash
                         )
                     )
+
+                    if birth_date is not None:
+                        cursor.execute(
+                            """
+                            INSERT INTO auth_account_profiles (user_id, full_name, birth_date)
+                            VALUES (%s, %s, %s)
+                            """,
+                            (user_id, name, birth_date),
+                        )
 
         except IntegrityError as error:
 
@@ -221,13 +255,15 @@ class AuthService:
                     """
                     SELECT
                         u.user_id,
-                        u.user_name,
+                        COALESCE(p.full_name, u.user_name) AS user_name,
                         u.is_active,
                         a.email,
                         a.password_hash
                     FROM auth_accounts a
                     INNER JOIN users u
                         ON a.user_id = u.user_id
+                    LEFT JOIN auth_account_profiles p
+                        ON p.user_id = a.user_id
                     WHERE a.email = %s
                     """,
                     (email,)
@@ -307,12 +343,14 @@ class AuthService:
                     """
                     SELECT
                         u.user_id,
-                        u.user_name,
+                        COALESCE(p.full_name, u.user_name) AS user_name,
                         u.preferred_district,
                         a.email
                     FROM users u
                     INNER JOIN auth_accounts a
                         ON u.user_id = a.user_id
+                    LEFT JOIN auth_account_profiles p
+                        ON p.user_id = a.user_id
                     WHERE u.user_id = %s
                       AND u.is_active = TRUE
                     """,

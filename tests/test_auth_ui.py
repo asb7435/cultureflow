@@ -1,6 +1,7 @@
 import sys
 import time
 import secrets
+from datetime import date
 
 from pathlib import Path
 from uuid import uuid4
@@ -111,8 +112,10 @@ def cleanup(email, name):
                 FROM users u
                 INNER JOIN auth_accounts a
                     ON u.user_id = a.user_id
+                LEFT JOIN auth_account_profiles p
+                    ON p.user_id = a.user_id
                 WHERE a.email = %s
-                  AND u.user_name = %s
+                  AND COALESCE(p.full_name, u.user_name) = %s
                 """,
                 (email, name)
             )
@@ -169,23 +172,16 @@ def main():
 
         print("[PASS] TC03 Signup navigation")
 
-        app.text_input(
-            key="signup_name"
-        ).set_value(name)
-
-        app.text_input(
-            key="signup_email"
-        ).set_value(email)
-
-        app.text_input(
-            key="signup_password"
-        ).set_value(password)
-
-        app.text_input(
-            key="signup_confirmation"
-        ).set_value(password)
-
-        form_submit(app, "회원가입")
+        for birth_date in ("2000-02-30", "2000-02-29"):
+            app.text_input(key="signup_name").set_value(name)
+            app.text_input(key="signup_birth_date").set_value(birth_date)
+            app.text_input(key="signup_email").set_value(email)
+            app.text_input(key="signup_password").set_value(password)
+            app.text_input(key="signup_confirmation").set_value(password)
+            form_submit(app, "회원가입")
+            if birth_date == "2000-02-30":
+                assert app.session_state.auth_mode == "signup"
+                assert "생년월일" in app.error[0].value
 
         assert (
             app.session_state.auth_mode
@@ -221,6 +217,24 @@ def main():
         assert "password_hash" not in user
 
         user_id = user["user_id"]
+
+        assert "birth_date" not in user
+        with transaction() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT p.full_name, p.birth_date, u.user_name
+                    FROM auth_account_profiles p
+                    JOIN users u ON u.user_id = p.user_id
+                    WHERE p.user_id = %s
+                    """,
+                    (user_id,),
+                )
+                assert cursor.fetchone() == {
+                    "full_name": name,
+                    "birth_date": date(2000, 2, 29),
+                    "user_name": "컬처링크 회원",
+                }
 
         print("[PASS] TC06 Authenticated session")
 

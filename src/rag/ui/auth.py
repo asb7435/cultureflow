@@ -20,7 +20,10 @@ ERROR_MESSAGES = {
         "올바른 이메일 형식을 입력해주세요.",
 
     "INVALID_NAME":
-        "닉네임은 2~30자로 입력해주세요.",
+        "이름은 2~30자로 입력해주세요.",
+
+    "INVALID_BIRTH_DATE":
+        "생년월일은 YYYY-MM-DD 형식의 실제 날짜를 입력해주세요.",
 
     "INVALID_PASSWORD":
         "비밀번호는 12~128자로 입력해주세요.",
@@ -139,9 +142,16 @@ def render_signup():
     ):
 
         name = st.text_input(
-            "닉네임",
+            "이름",
             max_chars=30,
             key="signup_name"
+        )
+
+        birth_date = st.text_input(
+            "생년월일",
+            placeholder="2000-01-31",
+            max_chars=10,
+            key="signup_birth_date",
         )
 
         email = st.text_input(
@@ -189,7 +199,8 @@ def render_signup():
                 account = SecureAuthService().register(
                     name,
                     email,
-                    password
+                    password,
+                    birth_date=birth_date,
                 )
 
             except AuthError as error:
