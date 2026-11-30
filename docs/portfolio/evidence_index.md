@@ -26,3 +26,5 @@
 | E20 | 홈 카드 순환과 컬처링크 탭 아이콘 | [UI 작업 일지](../development/UI-001.md) | `development/UI-001-f_qinlk_/`, `development/UI-001-0r3i5kd5/` |
 | E21 | 일반 회원가입 입력 검증과 인증 프로필 분리 | [가입 개선 일지](../development/AUTH-002.md) | `development/AUTH-002-2ixm4uq4/`, `development/AUTH-002-psz08x0w/` |
 | E22 | 공개 회원가입, 비밀번호 정책 및 브라우저 로그인 | [공개 가입 일지](../development/AUTH-003.md) | `development/AUTH-003-t77lrz_z/`, `development/AUTH-003-fyeo03j5/` |
+| E23 | 모바일 로그인 실패 후 재입력 | [로그인 일지](../development/AUTH-004.md) | `development/AUTH-004-1e3gv46x/` |
+| E24 | 홈 추천 버튼·프롬프트 순서와 제작자 표기 | [홈 UI 일지](../development/UI-005.md) | `development/UI-005-0zjo09ee/` |

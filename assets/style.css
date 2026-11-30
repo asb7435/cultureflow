@@ -60,10 +60,6 @@
     pointer-events: auto !important;
 }
 
-.cl-producer-credit {
-    margin-top: 6px;
-}
-
 [data-testid="stAppDeployButton"],
 [data-testid="stDeployButton"],
 .stDeployButton,
@@ -249,20 +245,22 @@ footer {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 9px;
     background: var(--brand-soft);
     color: var(--brand-dark);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .025em;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.035em;
     border-radius: 30px;
     padding: 8px 15px;
     margin-bottom: 20px;
 }
 
-.cl-brand-pill svg {
-    width: 26px;
-    height: 26px;
+.cl-brand-pill img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
 }
 
 .cl-hero-title {
@@ -495,6 +493,52 @@ footer {
     font-size: 11px;
     line-height: 1.8;
     padding: 28px 8px;
+}
+
+.cl-producer-credit {
+    margin-top: 18px;
+}
+
+.cl-producer-byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 1.25;
+}
+
+.cl-producer-byline span {
+    color: var(--brand-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.cl-producer-byline :is(strong, a) {
+    border-left: 1px solid var(--line);
+    padding-left: 9px;
+}
+
+.cl-producer-byline strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.cl-producer-contact {
+    display: flex;
+    width: fit-content;
+    margin: 6px auto 0;
+}
+
+.cl-producer-contact span {
+    color: var(--muted);
+    text-transform: none;
+}
+
+.cl-producer-contact a {
+    color: var(--muted);
+    font-size: 11px;
+    text-underline-offset: 2px;
 }
 
 /* Responsive */

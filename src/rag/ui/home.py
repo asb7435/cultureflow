@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from ui.brand import BRAND_MARK
+from ui.brand import BRAND_ICON_URL
 
 from image_components import render_featured_events
 
@@ -60,8 +60,8 @@ def render_hero():
         <section class="cl-hero">
 
             <div class="cl-brand-pill">
-                {BRAND_MARK}
-                CultureLink
+                <img src="{BRAND_ICON_URL}" width="30" height="30" alt="">
+                <span>컬처링크</span>
             </div>
 
             <h1 class="cl-hero-title">
@@ -163,17 +163,17 @@ def render_home():
 
     render_hero()
 
-    question = render_search()
-
-    if question:
-
-        return question
-
     selected = render_shortcuts()
 
     if selected:
 
         return selected
+
+    question = render_search()
+
+    if question:
+
+        return question
 
     st.html(
         '<div class="cl-search-hint">'
@@ -194,8 +194,13 @@ def render_home():
     if producer_name and producer_email:
         address = quote(producer_email, safe="@.+-")
         credit = (
-            f'<div class="cl-producer-credit">프로듀서 {escape(producer_name)} · '
-            f'<a href="mailto:{address}">{escape(producer_email)}</a></div>'
+            '<div class="cl-producer-credit">'
+            '<div class="cl-producer-byline">'
+            '<span>Developer</span>'
+            f'<strong>{escape(producer_name)}</strong></div>'
+            '<div class="cl-producer-byline cl-producer-contact">'
+            '<span>email</span>'
+            f'<a href="mailto:{address}">{escape(producer_email)}</a></div></div>'
         )
 
     st.html(

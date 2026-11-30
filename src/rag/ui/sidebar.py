@@ -1,15 +1,11 @@
 import html
-from base64 import b64encode
 
 import streamlit as st
 
-from ui.brand import BRAND_MARK
+from ui.brand import BRAND_ICON_URL
 
 from session_auth import current_user
 from ui.chat_management import render_chat_management
-
-
-SIDEBAR_ICON = b64encode(BRAND_MARK.encode("utf-8")).decode("ascii")
 
 
 def navigate(page):
@@ -26,7 +22,7 @@ def render_brand():
         f"""
         <div class="cl-sidebar-brand">
             <img class="cl-sidebar-logo" width="40" height="40" alt=""
-                 src="data:image/svg+xml;base64,{SIDEBAR_ICON}">
+                 src="{BRAND_ICON_URL}">
             <div>
                 <div class="sidebar-brand">
                     컬처링크
