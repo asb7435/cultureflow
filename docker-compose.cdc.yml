@@ -1,0 +1,154 @@
+name: cultureflow
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: cultureflow-mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CDC_MYSQL_ROOT_PASSWORD:?Missing password}
+      MYSQL_DATABASE: cultureflow_app
+      MYSQL_USER: cultureflow_app
+      MYSQL_PASSWORD: ${CDC_MYSQL_APP_PASSWORD:?Missing password}
+      TZ: Asia/Seoul
+
+    command:
+      - --server-id=1001
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --binlog-row-image=FULL
+      - --binlog-expire-logs-seconds=604800
+      - --innodb-buffer-pool-size=256M
+      - --max-connections=50
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+    volumes:
+      - cdc_mysql_data:/var/lib/mysql
+
+    networks:
+      - cultureflow-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 --silent
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+    restart: unless-stopped
+
+
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: cultureflow-kafka
+
+    environment:
+      CLUSTER_ID: "4L6g3nShT-eMCtK--X86sw"
+
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+      KAFKA_NUM_PARTITIONS: 1
+
+      KAFKA_LOG_RETENTION_HOURS: 168
+
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+
+    volumes:
+      - cdc_kafka_data:/var/lib/kafka/data
+
+    networks:
+      - cultureflow-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+
+    restart: unless-stopped
+
+
+  debezium:
+    image: debezium/connect:2.7.3.Final
+    container_name: cultureflow-debezium
+
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+
+      GROUP_ID: cultureflow-connect
+
+      CONFIG_STORAGE_TOPIC: cultureflow.connect.configs
+      OFFSET_STORAGE_TOPIC: cultureflow.connect.offsets
+      STATUS_STORAGE_TOPIC: cultureflow.connect.status
+
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
+
+      CONNECT_OFFSET_STORAGE_PARTITIONS: 1
+      CONNECT_STATUS_STORAGE_PARTITIONS: 1
+
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "true"
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "true"
+
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:18083:8083"
+
+    networks:
+      - cultureflow-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:8083/connectors >/dev/null
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+
+    restart: unless-stopped
+
+
+volumes:
+  cdc_mysql_data:
+  cdc_kafka_data:

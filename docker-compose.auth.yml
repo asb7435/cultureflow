@@ -1,0 +1,25 @@
+name: cultureflow
+
+services:
+  mysql-proxy:
+    image: haproxy:3.0-alpine
+    container_name: cultureflow-mysql-proxy
+
+    ports:
+      - "127.0.0.1:13306:3306"
+
+    volumes:
+      - ./config/haproxy/mysql.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+    networks:
+      - cultureflow-network
+
+    mem_limit: 64m
+    cpus: 0.25
+
+    restart: unless-stopped
+
+networks:
+  cultureflow-network:
+    external: true
+    name: cultureflow_cultureflow-network

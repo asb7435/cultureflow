@@ -1,0 +1,19 @@
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#E45B39"
+backgroundColor = "#FAF8F5"
+secondaryBackgroundColor = "#F0EDE8"
+textColor = "#292624"
+font = "sans serif"

@@ -1,0 +1,76 @@
+name: cultureflow
+
+services:
+
+  ingestion-runner:
+
+    build:
+      context: ./config/ingestion-runner
+      dockerfile: Dockerfile
+
+    image: cultureflow/ingestion-runner:1.0.0
+
+    container_name: cultureflow-ingestion-runner
+
+    user: "${AIRFLOW_UID:-50000}:0"
+
+    working_dir: /opt/cultureflow
+
+    environment:
+
+      SEOUL_API_KEY: ${SEOUL_API_KEY:?Missing SEOUL_API_KEY}
+
+      SEOUL_API_BASE_URL: ${SEOUL_API_BASE_URL}
+
+      MINIO_ENDPOINT: http://minio:9000
+
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+
+      AWS_REGION: us-east-1
+
+      PYTHONUNBUFFERED: "1"
+
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    volumes:
+
+      - ./src:/opt/cultureflow/src:ro
+
+      - ./data/raw:/opt/cultureflow/data/raw
+
+      - ./airflow/secrets/runner_token:/run/secrets/runner_token:ro
+
+    networks:
+
+      - cultureflow-network
+
+    depends_on:
+
+      - minio
+
+    healthcheck:
+
+      test:
+
+        - CMD
+
+        - python
+
+        - -c
+
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=5)"
+
+      interval: 15s
+
+      timeout: 10s
+
+      retries: 5
+
+    restart: unless-stopped
+

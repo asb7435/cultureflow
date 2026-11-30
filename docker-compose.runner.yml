@@ -1,0 +1,49 @@
+name: cultureflow
+
+services:
+
+  spark-runner:
+
+    image: apache/spark:3.5.3
+
+    container_name: cultureflow-spark-runner
+
+    user: root
+
+    command:
+      - python3
+      - -u
+      - /opt/cultureflow/src/runner/spark_runner.py
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_REGION: us-east-1
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    volumes:
+      - ./src:/opt/cultureflow/src:ro
+      - ./sql:/opt/cultureflow/sql:ro
+      - ./config/spark:/opt/cultureflow/config:ro
+      - ./airflow/secrets/runner_token:/run/secrets/runner_token:ro
+      - spark_ivy:/root/.ivy2
+
+    networks:
+      - cultureflow-network
+
+    depends_on:
+      - minio
+      - iceberg-rest
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+    restart: unless-stopped
+

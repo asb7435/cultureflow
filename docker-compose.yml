@@ -1,0 +1,129 @@
+
+name: cultureflow
+
+services:
+
+  # ========================================
+  # MinIO - Object Storage
+  # ========================================
+  minio:
+    image: pgsty/minio:latest
+    container_name: cultureflow-minio
+
+    command: server /data --console-address ":9001"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
+    ports:
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+
+    volumes:
+      - minio_data:/data
+
+    networks:
+      - cultureflow-network
+
+  # ========================================
+  # Iceberg REST Catalog
+  # ========================================
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:latest
+    container_name: cultureflow-iceberg-rest
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_REGION: us-east-1
+
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_URI: jdbc:sqlite:/catalog/catalog.sqlite
+      CATALOG_CATALOG__IMPL: org.apache.iceberg.jdbc.JdbcCatalog
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+
+    volumes:
+      - iceberg_catalog_data:/catalog
+
+    ports:
+      - "127.0.0.1:18181:8181"
+
+    depends_on:
+      - minio
+
+    networks:
+      - cultureflow-network
+
+  # ========================================
+  # Apache Spark - Batch Processing
+  # ========================================
+  spark:
+    image: apache/spark:3.5.3
+    container_name: cultureflow-spark
+
+    user: root
+
+    command: sleep infinity
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_REGION: us-east-1
+
+    volumes:
+      - ./src:/opt/cultureflow/src
+      - ./sql:/opt/cultureflow/sql
+      - ./config/spark:/opt/cultureflow/config
+      - spark_ivy:/root/.ivy2
+
+    depends_on:
+      - minio
+      - iceberg-rest
+
+    networks:
+      - cultureflow-network
+
+  # ========================================
+  # Trino - Distributed SQL Query Engine
+  # ========================================
+  trino:
+    image: trinodb/trino:484
+    container_name: cultureflow-trino
+
+    ports:
+      - "127.0.0.1:18080:8080"
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_REGION: us-east-1
+
+    volumes:
+      - ./config/trino/catalog:/etc/trino/catalog:ro
+
+    depends_on:
+      - minio
+      - iceberg-rest
+
+    networks:
+      - cultureflow-network
+
+# ========================================
+# Persistent Volumes
+# ========================================
+volumes:
+  iceberg_catalog_data:
+    external: true
+    name: cultureflow_iceberg_catalog_data
+  minio_data:
+  spark_ivy:
+
+# ========================================
+# Docker Network
+# ========================================
+networks:
+  cultureflow-network:
+    driver: bridge

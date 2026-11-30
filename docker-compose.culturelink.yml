@@ -1,0 +1,79 @@
+name: cultureflow
+
+services:
+
+  culturelink:
+
+    image: cultureflow/culturelink:1.0.0
+
+    container_name: cultureflow-culturelink
+
+    build:
+      context: .
+      dockerfile: docker/culturelink/Dockerfile
+
+    environment:
+
+      TZ: Asia/Seoul
+
+      CULTUREFLOW_TRINO_HOST: trino
+      CULTUREFLOW_TRINO_PORT: "8080"
+
+      CULTUREFLOW_QDRANT_URL: http://qdrant:6333
+      CULTUREFLOW_OLLAMA_URL: http://ollama:11434
+
+      CULTURELINK_MYSQL_HOST: mysql
+      CULTURELINK_MYSQL_PORT: "3306"
+
+      CDC_MYSQL_APP_PASSWORD: ${CDC_MYSQL_APP_PASSWORD:?MySQL application password required}
+
+      CULTURELINK_ACTIVITY_TRACKING: ${CULTURELINK_ACTIVITY_TRACKING:-0}
+
+      CULTURELINK_DEMO_MODE: "0"
+
+    ports:
+      - "127.0.0.1:18501:8501"
+
+    networks:
+      - cultureflow-network
+
+    depends_on:
+      - trino
+      - qdrant
+      - ollama
+      - mysql
+
+    user: "10001:10001"
+
+    mem_limit: 512m
+
+    cpus: 1.0
+
+    init: true
+
+    restart: unless-stopped
+
+    privileged: false
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3); assert r.status == 200"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

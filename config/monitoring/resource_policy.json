@@ -1,0 +1,45 @@
+{
+  "policy_version": "1.1",
+  "host_available_memory_mib": {
+    "warning_below": 2048,
+    "critical_below": 1024
+  },
+  "container_memory_percent": {
+    "warning_at": 80,
+    "critical_at": 95
+  },
+  "gpu_memory_percent": {
+    "warning_at": 85,
+    "critical_at": 95
+  },
+  "recommended_memory_limits_mib": {
+    "trino": 3072,
+    "ollama": 3072,
+    "spark-runner": 3072,
+    "spark": 3072,
+    "debezium": 1024,
+    "kafka": 768,
+    "mysql": 768,
+    "minio": 512,
+    "iceberg-rest": 512,
+    "airflow-scheduler": 512,
+    "airflow-dag-processor": 512,
+    "airflow-api-server": 512,
+    "airflow-postgres": 512,
+    "airflow-init": 1024,
+    "ingestion-runner": 256,
+    "vector-runner": 512,
+    "qdrant": 512,
+    "mysql-proxy": 64,
+    "culturelink": 512
+  },
+  "planned_service_limits_mib": {},
+  "concurrency_policy": {
+    "spark_pool_slots": 1,
+    "ollama_max_loaded_models": 1,
+    "ollama_num_parallel": 1
+  },
+  "enforcement_mode": "OBSERVE_ONLY",
+  "automatic_restart": false,
+  "automatic_container_stop": false
+}

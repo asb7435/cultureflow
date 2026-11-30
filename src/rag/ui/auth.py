@@ -1,0 +1,275 @@
+import logging
+
+import streamlit as st
+
+from auth_service import AuthError
+from secure_auth_service import SecureAuthService
+
+from session_auth import (
+    establish_session,
+    current_user
+)
+
+
+LOGGER = logging.getLogger(__name__)
+
+
+ERROR_MESSAGES = {
+    "INVALID_EMAIL":
+        "올바른 이메일 형식을 입력해주세요.",
+
+    "INVALID_NAME":
+        "닉네임은 2~30자로 입력해주세요.",
+
+    "INVALID_PASSWORD":
+        "비밀번호는 12~128자로 입력해주세요.",
+
+    "EMAIL_ALREADY_REGISTERED":
+        "가입할 수 없는 이메일입니다.",
+
+    "INVALID_CREDENTIALS":
+        "로그인할 수 없습니다. "
+        "입력 정보를 확인하거나 잠시 후 다시 시도해주세요."
+}
+
+
+def set_mode(mode):
+
+    st.session_state.auth_mode = mode
+
+
+def go_home():
+
+    st.session_state.page = "chat"
+
+
+def render_login():
+
+    st.subheader("로그인")
+
+    st.caption(
+        "나만의 문화생활을 이어가세요."
+    )
+
+    with st.form(
+        "culturelink_login",
+        clear_on_submit=True
+    ):
+
+        email = st.text_input(
+            "이메일",
+            placeholder="name@example.com",
+            max_chars=254,
+            key="login_email"
+        )
+
+        password = st.text_input(
+            "비밀번호",
+            type="password",
+            max_chars=128,
+            key="login_password"
+        )
+
+        submitted = st.form_submit_button(
+            "로그인",
+            type="primary",
+            width="stretch"
+        )
+
+    if submitted:
+
+        try:
+
+            user = SecureAuthService().login(
+                email,
+                password
+            )
+
+        except AuthError as error:
+
+            st.error(
+                ERROR_MESSAGES.get(
+                    str(error),
+                    "로그인할 수 없습니다."
+                )
+            )
+
+        except Exception as error:
+
+            LOGGER.warning(
+                "Login failed: %s",
+                type(error).__name__
+            )
+
+            st.error(
+                "인증 서비스에 일시적인 문제가 발생했습니다."
+            )
+
+        else:
+
+            establish_session(user)
+
+            st.rerun()
+
+    st.button(
+        "아직 계정이 없으신가요? 회원가입",
+        key="show_signup",
+        type="tertiary",
+        on_click=set_mode,
+        args=("signup",)
+    )
+
+
+def render_signup():
+
+    st.subheader("회원가입")
+
+    st.caption(
+        "컬처링크에서 새로운 문화생활을 시작하세요."
+    )
+
+    with st.form(
+        "culturelink_signup",
+        clear_on_submit=True
+    ):
+
+        name = st.text_input(
+            "닉네임",
+            max_chars=30,
+            key="signup_name"
+        )
+
+        email = st.text_input(
+            "이메일",
+            max_chars=254,
+            key="signup_email"
+        )
+
+        password = st.text_input(
+            "비밀번호",
+            type="password",
+            max_chars=128,
+            key="signup_password"
+        )
+
+        confirmation = st.text_input(
+            "비밀번호 확인",
+            type="password",
+            max_chars=128,
+            key="signup_confirmation"
+        )
+
+        st.caption(
+            "비밀번호는 12자 이상 입력해주세요. "
+            "포트폴리오 시연에는 실제 개인정보 대신 "
+            "테스트용 정보를 사용해주세요."
+        )
+
+        submitted = st.form_submit_button(
+            "회원가입",
+            type="primary",
+            width="stretch"
+        )
+
+    if submitted:
+
+        if password != confirmation:
+
+            st.error(
+                "비밀번호가 일치하지 않습니다."
+            )
+
+        else:
+
+            try:
+
+                SecureAuthService().register(
+                    name,
+                    email,
+                    password
+                )
+
+            except AuthError as error:
+
+                st.error(
+                    ERROR_MESSAGES.get(
+                        str(error),
+                        "회원가입할 수 없습니다."
+                    )
+                )
+
+            except Exception as error:
+
+                LOGGER.warning(
+                    "Signup failed: %s",
+                    type(error).__name__
+                )
+
+                st.error(
+                    "회원가입 서비스에 문제가 발생했습니다."
+                )
+
+            else:
+
+                st.session_state.auth_mode = (
+                    "login"
+                )
+
+                st.session_state.auth_notice = (
+                    "회원가입이 완료되었습니다. "
+                    "로그인해주세요."
+                )
+
+                st.rerun()
+
+    st.button(
+        "이미 계정이 있으신가요? 로그인",
+        key="show_login",
+        type="tertiary",
+        on_click=set_mode,
+        args=("login",)
+    )
+
+
+def render_auth():
+    if current_user():
+        go_home()
+        st.rerun()
+
+    with st.container(key="cl_auth"):
+
+        st.html(
+            """
+            <div class="cl-auth-heading">
+                <div class="cl-auth-logo">✦</div>
+                <h1>컬처링크</h1>
+                <p>당신의 취향에 맞는 문화생활</p>
+            </div>
+            """
+        )
+
+        if st.session_state.auth_notice:
+            st.info(
+                st.session_state.auth_notice
+            )
+
+            st.session_state.auth_notice = None
+
+        if st.session_state.auth_mode == "signup":
+            render_signup()
+
+        else:
+            render_login()
+
+        st.button(
+            "홈으로 돌아가기",
+            icon=":material/arrow_back:",
+            key="auth_home",
+            width="stretch",
+            on_click=go_home
+        )
+
+        st.caption(
+            "계정에 연결된 채팅 이력과 "
+            "즐겨찾기를 이용할 수 있습니다."
+        )

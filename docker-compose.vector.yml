@@ -1,0 +1,57 @@
+name: cultureflow
+
+services:
+  vector-runner:
+    build:
+      context: .
+      dockerfile: docker/vector-runner/Dockerfile
+
+    image: cultureflow-vector-runner:1.0
+
+    container_name: cultureflow-vector-runner
+
+    restart: unless-stopped
+
+    init: true
+
+    environment:
+      TZ: Asia/Seoul
+      CULTUREFLOW_TRINO_HOST: trino
+      CULTUREFLOW_TRINO_PORT: "8080"
+      CULTUREFLOW_QDRANT_URL: http://qdrant:6333
+      CULTUREFLOW_OLLAMA_URL: http://ollama:11434
+      CULTUREFLOW_VECTOR_LOCK_PATH: /opt/cultureflow/docs/profiling/.vector_sync.lock
+
+    volumes:
+      - ./src/rag:/opt/cultureflow/src/rag:ro
+      - ./src/runner:/opt/cultureflow/src/runner:ro
+      - ./docs/profiling:/opt/cultureflow/docs/profiling:rw
+      - ./airflow/secrets/runner_token:/run/secrets/runner_token:ro
+
+    expose:
+      - "8088"
+
+    networks:
+      - cultureflow-network
+
+    mem_limit: 512m
+    cpus: 1.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+networks:
+  cultureflow-network:
+    external: true
+    name: cultureflow_cultureflow-network

@@ -1,0 +1,47 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.netrc
+.npmrc
+.streamlit/secrets.toml
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.tfstate
+*.tfstate.*
+
+# Workstation and Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+*.lock
+
+# Runtime data, test evidence, and backups
+/data/
+/docs/backups/
+/docs/profiling/
+logs/
+*.log
+*.log.*
+*.bak
+*.bak.*
+*.backup
+*.dump
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.sql.zst
+*.db
+*.db-*
+*.sqlite*
+/airflow/secrets/
+/airflow/config/simple_auth_manager_passwords.json
