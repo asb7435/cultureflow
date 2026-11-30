@@ -28,6 +28,12 @@ COPY --chown=10001:10001 src/rag/ /app/src/rag/
 
 COPY --chown=10001:10001 assets/ /app/assets/
 
+ARG CULTURELINK_SHARE_ORIGIN=""
+COPY docker/culturelink/share_preview.py /tmp/culturelink-share-preview.py
+RUN if [ -n "$CULTURELINK_SHARE_ORIGIN" ]; then \
+      python /tmp/culturelink-share-preview.py "$CULTURELINK_SHARE_ORIGIN"; \
+    fi
+
 COPY --chown=10001:10001 \
      docker/culturelink/config.toml \
      /app/.streamlit/config.toml

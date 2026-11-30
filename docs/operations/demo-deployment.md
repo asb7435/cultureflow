@@ -24,3 +24,7 @@ Cloudflare Quick Tunnel은 루프백 시연 UI만 연결한다. 공개 시연에
 - 시연 UI만 새 이미지로 교체한 뒤 로컬 헬스체크와 HTTPS 접근 제한을 검사한다. 실패 시 직전 이미지로 돌아가고 시연 DB 볼륨을 유지한다.
 
 CI/CD 워크플로 연결은 후속 작업이다.
+
+## 공유 링크 미리보기
+
+`data/demo/.env`의 `CULTURELINK_SHARE_ORIGIN`에는 현재 공개 HTTPS 주소를 끝의 슬래시 없이 설정한다. 시연 UI 이미지 빌드에서 HTML의 Open Graph 제목·설명·이미지를 설정한다. 터널 주소가 바뀌면 이 값을 갱신하고 시연 UI만 다시 빌드한 다음 공개 URL의 HTML과 배너를 확인한다.

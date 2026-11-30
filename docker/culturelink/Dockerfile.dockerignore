@@ -12,6 +12,7 @@
 !docker/culturelink/Dockerfile
 !docker/culturelink/requirements.txt
 !docker/culturelink/config.toml
+!docker/culturelink/share_preview.py
 
 **/.env
 **/.env.*
