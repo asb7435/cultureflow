@@ -242,30 +242,31 @@ footer {
 }
 
 .cl-brand-pill {
+    --brand-mark-size: clamp(40px, 3.5vw, 44px);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 11px;
     background: var(--brand-soft);
     color: var(--brand-dark);
-    font-size: 16px;
+    font-size: clamp(22px, 2vw, 26px);
     font-weight: 800;
     letter-spacing: -.035em;
     border-radius: 30px;
-    padding: 8px 15px;
+    padding: 8px 17px;
     margin-bottom: 20px;
 }
 
 .cl-brand-pill img {
     display: block;
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
+    width: var(--brand-mark-size);
+    height: var(--brand-mark-size);
+    flex: 0 0 var(--brand-mark-size);
 }
 
 .cl-hero-title {
     color: var(--text) !important;
-    font-size: clamp(28px, 3.3vw, 40px) !important;
+    font-size: clamp(20px, 2.15vw, 30px) !important;
     font-weight: 800;
     line-height: 1.35;
     margin: 0 0 12px !important;
@@ -287,6 +288,7 @@ footer {
 /* Search composer */
 
 .st-key-cl_home [data-testid="stForm"] {
+    margin-top: 30px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -334,6 +336,12 @@ footer {
     font-size: 12px;
     font-weight: 600;
     margin: 8px 0 2px;
+    text-align: center;
+}
+
+.st-key-cl_shortcuts {
+    width: min(90%, 520px);
+    margin-inline: auto;
 }
 
 .st-key-cl_shortcuts button {
@@ -553,10 +561,6 @@ footer {
         padding: 24px 0 18px;
     }
 
-    .cl-hero-title {
-        font-size: 29px !important;
-    }
-
     .cl-hero-description {
         font-size: 14px;
     }
@@ -570,10 +574,6 @@ footer {
     [data-testid="stMainBlockContainer"],
     .block-container {
         padding: .75rem 1rem 2rem !important;
-    }
-
-    .cl-hero-title {
-        font-size: 25px !important;
     }
 
     .st-key-cl_home [data-testid="stForm"] {
@@ -968,8 +968,13 @@ footer {
 
     .st-key-cl_shortcuts
     [data-testid="stColumn"] {
-        flex: 1 1 42% !important;
-        min-width: 120px;
+        flex: 0 0 calc((100% - 1rem) / 2) !important;
+        min-width: 0;
+    }
+
+    .st-key-cl_shortcuts
+    [data-testid="stHorizontalBlock"] {
+        justify-content: center;
     }
 
     [class*="st-key-cl_event_"]
