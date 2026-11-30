@@ -47,77 +47,62 @@ def go_home():
     st.session_state.page = "chat"
 
 
+def submit_login():
+    email = st.session_state.get("login_email", "")
+    password = st.session_state.get("login_password", "")
+    st.session_state.login_password = ""
+
+    try:
+        user = SecureAuthService().login(email, password)
+    except AuthError as error:
+        st.session_state.auth_login_error = ERROR_MESSAGES.get(
+            str(error), "로그인할 수 없습니다."
+        )
+    except Exception as error:
+        LOGGER.warning("Login failed: %s", type(error).__name__)
+        st.session_state.auth_login_error = "인증 서비스에 일시적인 문제가 발생했습니다."
+    else:
+        establish_session(user)
+
+
 def render_login():
 
     st.subheader("로그인")
 
-    registered_email = st.session_state.pop("auth_registered_email", None)
-    if registered_email is not None:
-        st.session_state.login_email = registered_email
+    pending_email = st.session_state.pop("auth_login_email", None)
+    if pending_email is not None:
+        st.session_state.login_email = pending_email
+
+    error_message = st.session_state.pop("auth_login_error", None)
+    if error_message:
+        st.error(error_message)
 
     st.caption(
         "나만의 문화생활을 이어가세요."
     )
 
-    with st.form(
-        "culturelink_login",
-        clear_on_submit=True
-    ):
+    with st.form("culturelink_login"):
 
-        email = st.text_input(
+        st.text_input(
             "이메일",
             placeholder="name@example.com",
             max_chars=254,
             key="login_email"
         )
 
-        password = st.text_input(
+        st.text_input(
             "비밀번호",
             type="password",
             max_chars=128,
             key="login_password"
         )
 
-        submitted = st.form_submit_button(
+        st.form_submit_button(
             "로그인",
             type="primary",
-            width="stretch"
+            width="stretch",
+            on_click=submit_login,
         )
-
-    if submitted:
-
-        try:
-
-            user = SecureAuthService().login(
-                email,
-                password
-            )
-
-        except AuthError as error:
-
-            st.error(
-                ERROR_MESSAGES.get(
-                    str(error),
-                    "로그인할 수 없습니다."
-                )
-            )
-
-        except Exception as error:
-
-            LOGGER.warning(
-                "Login failed: %s",
-                type(error).__name__
-            )
-
-            st.error(
-                "인증 서비스에 일시적인 문제가 발생했습니다."
-            )
-
-        else:
-
-            establish_session(user)
-
-            st.rerun()
 
     st.button(
         "아직 계정이 없으신가요? 회원가입",
@@ -226,7 +211,7 @@ def render_signup():
 
             else:
 
-                st.session_state.auth_registered_email = account["email"]
+                st.session_state.auth_login_email = account["email"]
                 st.session_state.auth_mode = (
                     "login"
                 )

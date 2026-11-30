@@ -201,6 +201,8 @@ def main():
         assert app.session_state.auth_user is None
 
         assert app.error
+        assert app.text_input(key="login_email").value == email
+        assert app.text_input(key="login_password").value == ""
 
         print("[PASS] TC05 Invalid login")
 
