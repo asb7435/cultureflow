@@ -72,6 +72,7 @@ DEMO_MODE = (
     os.getenv("CULTURELINK_DEMO_MODE", "0")
     == "1"
 )
+GUEST_ONLY = os.getenv("CULTURELINK_GUEST_ONLY", "0") == "1"
 
 MAX_HISTORY = 20
 
@@ -767,7 +768,10 @@ def main():
 
     render_sidebar()
 
-    render_header(new_chat)
+    if GUEST_ONLY:
+        render_header(new_chat, allow_auth=False)
+    else:
+        render_header(new_chat)
 
     render_chat_notice()
 
@@ -775,7 +779,7 @@ def main():
 
     page = st.session_state.page
 
-    if page == "login":
+    if page == "login" and not GUEST_ONLY:
 
         render_auth()
 

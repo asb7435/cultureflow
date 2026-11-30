@@ -18,3 +18,4 @@
 | E12 | 최초 GitHub 게시 | Git 커밋 `09f12d1095cd2b12e7ea74cb24206a5096640c64` | 원격 `refs/heads/main`과 로컬 HEAD 대조 기록 |
 | E13 | 회귀 재검증 11개 파일과 한국어 날짜 기대값 갱신 | [회귀 일지](../development/REG-001.md) | `development/REG-001-en3ab79r/`, `development/REG-001-no_siavq/` |
 | E14 | 격리 시연 DB, HTTPS 비인증 차단과 운영 UI 헬스 | [배포 일지](../development/DEPLOY-001.md), [시연 구성](../operations/demo-deployment.md) | `development/DEPLOY-001-mmxijfo6/`, `development/DEPLOY-001-l3id10xn/` |
+| E15 | 게스트 전용 공개 HTTPS 및 Streamlit 연결 | [공개 전환 일지](../development/DEPLOY-002.md) | `development/DEPLOY-002-81glslj3/`, `development/DEPLOY-002-5nyk0bml/` |

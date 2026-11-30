@@ -23,7 +23,10 @@ services:
     restart: unless-stopped
 
   demo-ui:
-    image: cultureflow/culturelink:1.0.0
+    image: cultureflow/culturelink-demo:local
+    build:
+      context: ../..
+      dockerfile: docker/culturelink/Dockerfile
     pull_policy: never
     environment:
       TZ: Asia/Seoul
@@ -36,6 +39,7 @@ services:
       CDC_MYSQL_APP_PASSWORD: ${DEMO_MYSQL_PASSWORD:?Demo password required}
       CULTURELINK_ACTIVITY_TRACKING: "0"
       CULTURELINK_DEMO_MODE: "0"
+      CULTURELINK_GUEST_ONLY: "1"
     ports:
       - "127.0.0.1:18502:8501"
     networks:

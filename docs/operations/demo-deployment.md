@@ -12,7 +12,7 @@ docker compose --env-file data/demo/.env -f docs/operations/demo.compose.yml up 
 curl -fsS http://127.0.0.1:18502/_stcore/health
 ```
 
-Cloudflare Quick Tunnel의 이메일 PIN 허용 목록에 초대 대상을 지정하고 루프백 UI만 연결한다. 터널 프로세스를 다시 시작하면 URL이 바뀔 수 있다. URL과 허용 이메일은 운영 기록에 로컬로 보관한다. 브라우저 시연은 PIN 접근, Streamlit 연결, 행사 검색 및 합성 계정 사용을 확인한다.
+Cloudflare Quick Tunnel은 루프백 시연 UI만 연결한다. 공개 시연에서는 게스트 전용 설정으로 로그인과 가입 경로를 비활성화한다. 이메일 PIN 제한이 필요한 경우에는 Quick Tunnel 허용 목록으로 초대 대상을 지정한다. 터널 프로세스를 다시 시작하면 URL이 바뀔 수 있다. 공유 URL과 허용 이메일은 로컬 운영 기록에 보관한다.
 
 외부 접근을 중지할 때는 시연 터널 컨테이너만 중지한다. 이전 애플리케이션 이미지로 복구할 때는 시연 Compose의 UI 이미지만 교체하고 헬스체크와 인증 차단을 다시 확인한다. 시연 DB 볼륨은 보존한다.
 

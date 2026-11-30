@@ -11,7 +11,7 @@ def open_login():
     st.session_state.page = "login"
 
 
-def render_header(new_chat):
+def render_header(new_chat, *, allow_auth=True):
     with st.container(
         key="cl_header",
         horizontal=True,
@@ -26,6 +26,9 @@ def render_header(new_chat):
             width=110,
             on_click=new_chat
         )
+
+        if not allow_auth:
+            return
 
         if current_user():
             st.button(
