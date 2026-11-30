@@ -190,7 +190,8 @@ def render_sidebar():
     sidebar_ui(
         DEMO_MODE,
         open_archive,
-        change_user
+        change_user,
+        allow_signup=not (DEMO_LOGIN or GUEST_ONLY),
     )
 
 
@@ -771,9 +772,7 @@ def main():
 
     render_sidebar()
 
-    if DEMO_LOGIN:
-        render_header(new_chat, allow_signup=False)
-    elif GUEST_ONLY:
+    if GUEST_ONLY and not DEMO_LOGIN:
         render_header(new_chat, allow_auth=False)
     else:
         render_header(new_chat)

@@ -405,7 +405,7 @@ def main():
 
     token = uuid4().hex[:12]
 
-    password = secrets.token_urlsafe(24)
+    password = secrets.token_urlsafe(12)
 
     report = {}
 

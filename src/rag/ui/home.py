@@ -1,3 +1,7 @@
+import os
+from html import escape
+from urllib.parse import quote
+
 import streamlit as st
 
 from ui.brand import BRAND_MARK
@@ -184,10 +188,21 @@ def render_home():
 
         render_featured_events()
 
+    producer_name = os.getenv("CULTURELINK_PRODUCER_NAME", "").strip()
+    producer_email = os.getenv("CULTURELINK_PRODUCER_EMAIL", "").strip()
+    credit = ""
+    if producer_name and producer_email:
+        address = quote(producer_email, safe="@.+-")
+        credit = (
+            f'<div class="cl-producer-credit">프로듀서 {escape(producer_name)} · '
+            f'<a href="mailto:{address}">{escape(producer_email)}</a></div>'
+        )
+
     st.html(
         '<div class="footer-note">'
         '서울 열린데이터광장 기반 · '
         '개인 맞춤형 문화생활 추천 서비스'
+        f'{credit}'
         '</div>'
     )
 

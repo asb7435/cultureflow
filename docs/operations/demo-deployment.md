@@ -12,7 +12,7 @@ docker compose --env-file data/demo/.env -f docs/operations/demo.compose.yml up 
 curl -fsS http://127.0.0.1:18502/_stcore/health
 ```
 
-Cloudflare Quick Tunnel은 루프백 시연 UI만 연결한다. 공개 시연에서는 게스트 전용 설정으로 로그인과 가입 경로를 비활성화한다. 이메일 PIN 제한이 필요한 경우에는 Quick Tunnel 허용 목록으로 초대 대상을 지정한다. 터널 프로세스를 다시 시작하면 URL이 바뀔 수 있다. 공유 URL과 허용 이메일은 로컬 운영 기록에 보관한다.
+Cloudflare Quick Tunnel은 루프백 시연 UI만 연결한다. 기본 게스트 시연에서는 실제 가입 경로를 숨긴다. 일반 계정을 공개하는 환경에서는 운영 승인을 받은 뒤 별도 계정 DB에 연결한다. 이메일 PIN 제한이 필요한 경우에는 Quick Tunnel 허용 목록으로 초대 대상을 지정한다. 터널 프로세스를 다시 시작하면 URL이 바뀔 수 있다. 공유 URL과 허용 이메일은 로컬 운영 기록에 보관한다.
 
 외부 접근을 중지할 때는 시연 터널 컨테이너만 중지한다. 이전 애플리케이션 이미지로 복구할 때는 시연 Compose의 UI 이미지만 교체하고 헬스체크와 인증 차단을 다시 확인한다. 시연 DB 볼륨은 보존한다.
 
@@ -33,4 +33,4 @@ CI/CD 워크플로 연결은 후속 작업이다.
 
 GitHub Pages의 `gh-pages`에는 공유 HTML, 공개 배너, 탭 아이콘과 `.nojekyll`만 게시한다. 원본 HTML은 `docs/operations/share-page/index.html`이다. 메신저는 초기 HTML의 배너와 제목 메타데이터를 읽고, 브라우저는 공개 시연으로 자동 이동한다. 터널 주소를 변경하면 원본의 `__CULTURELINK_DEMO_URL__`을 모두 새 URL로 치환한 HTML을 `gh-pages`에 다시 게시한다.
 
-시연 Compose에서 데모 로그인을 켠다. 데모 사용자는 이메일과 비밀번호 입력 없이 현재 Streamlit 세션에서 체험하고, 데모 채팅과 즐겨찾기는 세션에만 저장한다. 기본 서비스 인증은 기존 계정 검증 경로를 사용한다.
+시연 Compose 기본값은 데모 로그인이다. 실제 가입이 승인된 공개 시연의 로컬 설정에서는 두 인증 모드 플래그를 끈다. 데모 사용자는 이메일과 비밀번호 입력 없이 현재 Streamlit 세션에서 체험하고, 데모 채팅과 즐겨찾기는 세션에만 저장한다. 기본 서비스 인증은 기존 계정 검증 경로를 사용한다.

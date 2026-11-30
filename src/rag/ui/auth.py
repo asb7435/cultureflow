@@ -26,7 +26,7 @@ ERROR_MESSAGES = {
         "생년월일은 YYYY-MM-DD 형식의 실제 날짜를 입력해주세요.",
 
     "INVALID_PASSWORD":
-        "비밀번호는 12~128자로 입력해주세요.",
+        "비밀번호는 8~20자로 입력해주세요.",
 
     "EMAIL_ALREADY_REGISTERED":
         "가입할 수 없는 이메일입니다.",
@@ -175,7 +175,8 @@ def render_signup():
         )
 
         st.caption(
-            "비밀번호는 12자 이상 입력해주세요."
+            "입력한 정보는 컬처링크 계정 생성과 관리에 사용됩니다. "
+            "비밀번호는 8~20자로 입력해주세요."
         )
 
         submitted = st.form_submit_button(

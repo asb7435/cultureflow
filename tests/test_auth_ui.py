@@ -129,7 +129,7 @@ def main():
 
     email = token + "@example.invalid"
 
-    password = secrets.token_urlsafe(24)
+    password = secrets.token_urlsafe(12)
 
     service = SecureAuthService()
 

@@ -84,7 +84,7 @@ def main():
                     f"FAV_UI_{suffix}_{token}",
                     f"{token}-{suffix.lower()}"
                     "@example.invalid",
-                    secrets.token_urlsafe(24)
+                    secrets.token_urlsafe(12)
                 )
             )
 

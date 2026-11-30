@@ -52,7 +52,7 @@ emails = [
     f"culturelink-chat-b-{token}@example.invalid"
 ]
 
-password = "Aa9!" + secrets.token_urlsafe(24)
+password = "Aa9!" + secrets.token_urlsafe(12)
 
 auth = AuthService()
 chat = ChatRepository()

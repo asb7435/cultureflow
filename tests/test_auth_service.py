@@ -11,7 +11,8 @@ from mysql_client import transaction
 from auth_service import (
     AuthService,
     AuthError,
-    PASSWORD_HASHER
+    PASSWORD_HASHER,
+    validate_password
 )
 
 
@@ -106,7 +107,7 @@ def main():
         token + "@example.invalid"
     )
 
-    password = secrets.token_urlsafe(24)
+    password = secrets.token_urlsafe(12)
 
     try:
 
@@ -323,6 +324,21 @@ def main():
 
         print("[PASS] TC11 Authenticated profile")
 
+        for length in (8, 20):
+            assert len(validate_password("a" * length)) == length
+        for length in (7, 21):
+            expect_error(
+                lambda: validate_password("a" * length),
+                "INVALID_PASSWORD",
+            )
+        legacy_password = secrets.token_urlsafe(24)
+        execute(
+            "UPDATE auth_accounts SET password_hash = %s WHERE user_id = %s",
+            (PASSWORD_HASHER.hash(legacy_password), user_id),
+        )
+        assert service.login(email, legacy_password)["user_id"] == user_id
+        print("[PASS] TC12 Signup password bounds and legacy login")
+
     finally:
 
         cleanup(test_name, email)
@@ -342,8 +358,8 @@ def main():
 
     print("\n===== AUTH SERVICE SUMMARY =====")
 
-    print("TEST_CASES: 11")
-    print("PASSED: 11")
+    print("TEST_CASES: 12")
+    print("PASSED: 12")
     print("FAILED: 0")
     print("MYSQL_CONNECTION: PASS")
     print("PASSWORD_HASHING: PASS")

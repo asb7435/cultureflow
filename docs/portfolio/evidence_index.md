@@ -25,3 +25,4 @@
 | E19 | 추천 비요청 안내와 기존 검색 경로 회귀 | [RAG 작업 일지](../development/RAG-001.md) | `development/RAG-001-rkctbfgq/` |
 | E20 | 홈 카드 순환과 컬처링크 탭 아이콘 | [UI 작업 일지](../development/UI-001.md) | `development/UI-001-f_qinlk_/`, `development/UI-001-0r3i5kd5/` |
 | E21 | 일반 회원가입 입력 검증과 인증 프로필 분리 | [가입 개선 일지](../development/AUTH-002.md) | `development/AUTH-002-2ixm4uq4/`, `development/AUTH-002-psz08x0w/` |
+| E22 | 공개 회원가입, 비밀번호 정책 및 브라우저 로그인 | [공개 가입 일지](../development/AUTH-003.md) | `development/AUTH-003-t77lrz_z/`, `development/AUTH-003-fyeo03j5/` |

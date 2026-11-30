@@ -101,7 +101,7 @@ def validate_password(password):
     if not isinstance(password, str):
         raise AuthError("INVALID_PASSWORD")
 
-    if not 12 <= len(password) <= 128:
+    if not 8 <= len(password) <= 20:
         raise AuthError("INVALID_PASSWORD")
 
     return password

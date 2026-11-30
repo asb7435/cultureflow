@@ -60,12 +60,12 @@ unknown_email = (
 
 password = (
     "Aa9!"
-    + secrets.token_urlsafe(24)
+    + secrets.token_urlsafe(12)
 )
 
 wrong_password = (
     "Bb8!"
-    + secrets.token_urlsafe(24)
+    + secrets.token_urlsafe(12)
 )
 
 name = "E2E 테스트"
@@ -237,7 +237,7 @@ def check_password_validation():
     for invalid in (
         "",
         "short",
-        "a" * 129
+        "a" * 21
     ):
 
         expect_auth_error(
@@ -245,6 +245,7 @@ def check_password_validation():
                 validate_password(value)
         )
 
+    validate_password("a" * 8)
     validate_password(password)
 
     return {

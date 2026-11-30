@@ -162,7 +162,7 @@ def create_user():
     assert find_test_user() is None
 
     password = (
-        "Aa9!" + secrets.token_urlsafe(24)
+        "Aa9!" + secrets.token_urlsafe(12)
     )
 
     AuthService().register(

@@ -51,6 +51,19 @@
     background: transparent;
 }
 
+[data-testid="stHeader"],
+[data-testid="stHeader"] * {
+    pointer-events: none !important;
+}
+
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] {
+    pointer-events: auto !important;
+}
+
+.cl-producer-credit {
+    margin-top: 6px;
+}
+
 [data-testid="stAppDeployButton"],
 [data-testid="stDeployButton"],
 .stDeployButton,

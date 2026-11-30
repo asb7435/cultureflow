@@ -84,7 +84,7 @@ def main():
         "missing-" + email
     )
 
-    password = secrets.token_urlsafe(24)
+    password = secrets.token_urlsafe(12)
 
     service = SecureAuthService()
 
