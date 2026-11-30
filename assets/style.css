@@ -91,7 +91,35 @@ footer {
 }
 
 [data-testid="stSidebarUserContent"] {
-    padding: 0 1rem 1rem !important;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100% - 56px);
+    box-sizing: border-box;
+    padding: 0 1rem 10px !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    height: 56px !important;
+    margin-bottom: 0 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] {
+    margin-left: auto;
+}
+
+[data-testid="stSidebarUserContent"] > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+}
+
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {
+    flex: 1 0 auto;
+}
+
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] >
+:is(.st-key-cl_sidebar_bottom, [data-testid="stLayoutWrapper"]:has(> .st-key-cl_sidebar_bottom)) {
+    margin-top: auto;
 }
 
 .sidebar-brand {
@@ -516,10 +544,13 @@ footer {
 /* CultureLink Chat and Sidebar V2 */
 
 .cl-sidebar-brand {
+    position: relative;
+    top: -38px;
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 0 0 20px;
+    width: calc(100% - 36px);
+    margin: 0 0 -36px;
 }
 
 .cl-sidebar-logo {
