@@ -79,6 +79,11 @@ def establish_session(user):
     st.session_state.page = "chat"
 
 
+def establish_demo_session():
+    establish_session({"user_id": 0, "user_name": "데모 사용자"})
+    st.session_state.auth_user["demo"] = True
+
+
 def logout(notice=None):
 
     clear_user_data()
@@ -107,7 +112,7 @@ def current_user_id():
 
     user = current_user()
 
-    if user is None:
+    if user is None or user.get("demo"):
 
         return None
 
@@ -143,6 +148,10 @@ def validate_session():
         )
 
         return False
+
+    if user.get("demo"):
+        st.session_state.auth_last_activity = now
+        return True
 
     try:
 

@@ -20,3 +20,4 @@
 | E14 | 격리 시연 DB, HTTPS 비인증 차단과 운영 UI 헬스 | [배포 일지](../development/DEPLOY-001.md), [시연 구성](../operations/demo-deployment.md) | `development/DEPLOY-001-mmxijfo6/`, `development/DEPLOY-001-l3id10xn/` |
 | E15 | 게스트 전용 공개 HTTPS 및 Streamlit 연결 | [공개 전환 일지](../development/DEPLOY-002.md) | `development/DEPLOY-002-81glslj3/`, `development/DEPLOY-002-5nyk0bml/` |
 | E16 | 공개 링크 초기 HTML 미리보기, 배너 전달 및 헬스 | [공유 배너 일지](../development/DEPLOY-003.md) | `development/DEPLOY-003-icvf97la/`, `development/DEPLOY-003-vxvd69a0/` |
+| E17 | 세션별 데모 로그인과 GitHub Pages 소개 | [작업 일지](../development/DEPLOY-004.md) | `development/DEPLOY-004-sed9mlbk/`, `development/DEPLOY-004-lxslsbjz/` |

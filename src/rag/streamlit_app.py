@@ -41,6 +41,7 @@ from chat_persistence import (
 
 from session_auth import (
     initialize_auth,
+    establish_demo_session,
     validate_session,
     current_user_id
 )
@@ -73,6 +74,7 @@ DEMO_MODE = (
     == "1"
 )
 GUEST_ONLY = os.getenv("CULTURELINK_GUEST_ONLY", "0") == "1"
+DEMO_LOGIN = os.getenv("CULTURELINK_DEMO_LOGIN", "0") == "1"
 
 MAX_HISTORY = 20
 
@@ -768,7 +770,7 @@ def main():
 
     render_sidebar()
 
-    if GUEST_ONLY:
+    if GUEST_ONLY and not DEMO_LOGIN:
         render_header(new_chat, allow_auth=False)
     else:
         render_header(new_chat)
@@ -779,7 +781,17 @@ def main():
 
     page = st.session_state.page
 
-    if page == "login" and not GUEST_ONLY:
+    if page == "login" and DEMO_LOGIN:
+        st.subheader("데모 로그인")
+        st.caption("개인정보 입력 없이 이 브라우저에서 컬처링크를 체험하세요.")
+        st.button(
+            "데모 계정으로 시작",
+            key="demo_login",
+            type="primary",
+            on_click=establish_demo_session,
+        )
+
+    elif page == "login" and not GUEST_ONLY:
 
         render_auth()
 

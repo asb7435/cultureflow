@@ -28,3 +28,9 @@ CI/CD 워크플로 연결은 후속 작업이다.
 ## 공유 링크 미리보기
 
 `data/demo/.env`의 `CULTURELINK_SHARE_ORIGIN`에는 현재 공개 HTTPS 주소를 끝의 슬래시 없이 설정한다. 시연 UI 이미지 빌드에서 HTML의 Open Graph 제목·설명·이미지를 설정한다. 터널 주소가 바뀌면 이 값을 갱신하고 시연 UI만 다시 빌드한 다음 공개 URL의 HTML과 배너를 확인한다.
+
+## 무료 공유 페이지와 데모 로그인
+
+GitHub Pages의 `gh-pages`에는 소개 HTML, 공개 배너와 `.nojekyll`만 게시한다. 원본 HTML은 `docs/operations/share-page/index.html`이다. 터널 주소를 변경하면 원본의 `__CULTURELINK_DEMO_URL__`을 새 URL로 치환한 HTML을 `gh-pages`에 다시 게시한다.
+
+시연 Compose에서 데모 로그인을 켠다. 데모 사용자는 이메일과 비밀번호 입력 없이 현재 Streamlit 세션에서 체험하고, 데모 채팅과 즐겨찾기는 세션에만 저장한다. 기본 서비스 인증은 기존 계정 검증 경로를 사용한다.
