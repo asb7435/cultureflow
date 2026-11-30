@@ -3,7 +3,7 @@ import logging
 import streamlit as st
 
 from ui.brand import BRAND_MARK
-from auth_service import AuthError
+from auth_service import AuthError, MIN_BIRTH_DATE, latest_birth_date
 from secure_auth_service import SecureAuthService
 
 from session_auth import (
@@ -23,7 +23,7 @@ ERROR_MESSAGES = {
         "이름은 2~30자로 입력해주세요.",
 
     "INVALID_BIRTH_DATE":
-        "생년월일은 YYYY-MM-DD 형식의 실제 날짜를 입력해주세요.",
+        "생년월일을 선택해주세요. 미래 날짜는 사용할 수 없어요.",
 
     "INVALID_PASSWORD":
         "비밀번호는 8~20자로 입력해주세요.",
@@ -132,10 +132,12 @@ def render_signup():
             key="signup_name"
         )
 
-        birth_date = st.text_input(
+        birth_date = st.date_input(
             "생년월일",
-            placeholder="2000-01-31",
-            max_chars=10,
+            value=None,
+            min_value=MIN_BIRTH_DATE,
+            max_value=latest_birth_date(),
+            format="YYYY-MM-DD",
             key="signup_birth_date",
         )
 
@@ -181,6 +183,9 @@ def render_signup():
         else:
 
             try:
+
+                if birth_date is None:
+                    raise AuthError("INVALID_BIRTH_DATE")
 
                 account = SecureAuthService().register(
                     name,

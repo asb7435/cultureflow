@@ -164,14 +164,14 @@ def main():
 
         print("[PASS] TC03 Signup navigation")
 
-        for birth_date in ("2000-02-30", "2000-02-29"):
+        for birth_date in (None, date(2000, 2, 29)):
             app.text_input(key="signup_name").set_value(name)
-            app.text_input(key="signup_birth_date").set_value(birth_date)
+            app.date_input(key="signup_birth_date").set_value(birth_date)
             app.text_input(key="signup_email").set_value(email)
             app.text_input(key="signup_password").set_value(password)
             app.text_input(key="signup_confirmation").set_value(password)
             form_submit(app, "회원가입")
-            if birth_date == "2000-02-30":
+            if birth_date is None:
                 assert app.session_state.auth_mode == "signup"
                 assert "생년월일" in app.error[0].value
 

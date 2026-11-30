@@ -43,6 +43,12 @@ EMAIL_PATTERN = re.compile(
     r"(?:\.[A-Za-z0-9-]+)+$"
 )
 
+MIN_BIRTH_DATE = date(1000, 1, 1)
+
+
+def latest_birth_date():
+    return datetime.now(ZoneInfo("Asia/Seoul")).date()
+
 
 def normalize_email(email):
 
@@ -116,8 +122,7 @@ def validate_birth_date(value):
 
     if (
         type(value) is not date
-        or value.year < 1000
-        or value > datetime.now(ZoneInfo("Asia/Seoul")).date()
+        or not MIN_BIRTH_DATE <= value <= latest_birth_date()
     ):
         raise AuthError("INVALID_BIRTH_DATE")
     return value
