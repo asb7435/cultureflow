@@ -257,14 +257,12 @@ def main():
         in result.warnings
     )
 
-    result = parse(
-        "12월 5일 무료 전시"
+    result = check(
+        "12월 5일 무료 전시",
+        start_date=date(2026, 12, 5),
+        end_date=date(2026, 12, 5)
     )
-
-    assert (
-        "KOREAN_DATE_FORMAT_UNSUPPORTED"
-        in result.warnings
-    )
+    assert "KOREAN_DATE_FORMAT_UNSUPPORTED" not in result.warnings
 
     result = parse(
         "2만원 정도 전시"
