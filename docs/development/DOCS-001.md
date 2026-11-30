@@ -1,4 +1,4 @@
-# DOCS-001 DAY 1~6 증적 관리 체계
+# DOCS-001 STEP 1~6 증적 관리 체계
 
 작업일은 2026-11-30 KST다. 기반 구현 커밋은 `09f12d1`이다.
 
@@ -17,4 +17,4 @@
 
 ## 남은 확인
 
-DAY 1·2의 날짜와 당시 DAY 배정은 미확인이다. 외부 HTTPS 배포, CI/CD 및 인증 브라우저 시연 기록은 후속 작업에서 추가한다. [전체 타임라인](../portfolio/development_timeline.md)
+STEP 1·2의 날짜와 당시 STEP 배정은 미확인이다. 외부 HTTPS 배포, CI/CD 및 인증 브라우저 시연 기록은 후속 작업에서 추가한다. [전체 타임라인](../portfolio/development_timeline.md)

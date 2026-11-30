@@ -1,4 +1,4 @@
-# CultureFlow DAY 5
+# CultureFlow STEP 5
 
 ## RAG 및 AI 추천 서비스 기술 문서
 
@@ -514,7 +514,7 @@ Gold 원천 데이터가 비어 있는 경우
 
 ## 14. 결론
 
-CultureFlow DAY 5에서는 데이터 검색, 개인화 추천,
+CultureFlow STEP 5에서는 데이터 검색, 개인화 추천,
 AI 응답 검증 및 사용자 서비스 기능을 구축했다.
 
 기존 배치 파이프라인과 CDC 파이프라인을 연결하고

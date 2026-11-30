@@ -8,7 +8,7 @@ CultureFlow는 서울 문화행사 데이터를 수집하고 검색·추천을 �
 - MySQL의 사용자 행동 변경은 Debezium과 Kafka를 거쳐 레이크하우스에 반영됩니다. Airflow가 배치, CDC 처리 및 벡터 증분 동기화를 조율합니다.
 - CultureLink는 Trino의 구조화 검색과 Qdrant의 벡터 검색을 결합하고 Ollama로 답변을 생성합니다. 응답 스키마와 인용을 검증하고 실패하면 템플릿으로 응답합니다.
 
-[배치 오케스트레이션](docs/architecture/day3_batch_orchestration.md) · [CDC 파이프라인](docs/architecture/day4_cdc_pipeline.md) · [RAG 서비스](docs/architecture/day5_rag_service.md)
+[배치 오케스트레이션](docs/architecture/step3_batch_orchestration.md) · [CDC 파이프라인](docs/architecture/step4_cdc_pipeline.md) · [RAG 서비스](docs/architecture/step5_rag_service.md)
 
 ## 로컬 실행
 
@@ -65,8 +65,8 @@ bash scripts/cultureflow.sh status
 
 ## 기존 검증 기록
 
-개발 환경에서 RAG 회귀 테스트 파일 8/8, 사용자 서비스 회귀 테스트 파일 13/13, 최종 벡터 DAG E2E 테스트 12/12를 기록했습니다. Gold 추천 행사 232건과 Qdrant 포인트 232개의 정합성 및 동일 배치 재실행도 검증했습니다. DAG 결과는 수동 실행 기록입니다. [RAG 통합 테스트 기록](docs/architecture/day5_rag_service.md#10-통합-테스트-및-실측-성과)
+개발 환경에서 RAG 회귀 테스트 파일 8/8, 사용자 서비스 회귀 테스트 파일 13/13, 최종 벡터 DAG E2E 테스트 12/12를 기록했습니다. Gold 추천 행사 232건과 Qdrant 포인트 232개의 정합성 및 동일 배치 재실행도 검증했습니다. DAG 결과는 수동 실행 기록입니다. [RAG 통합 테스트 기록](docs/architecture/step5_rag_service.md#10-통합-테스트-및-실측-성과)
 
 ## 개발 이력과 포트폴리오
 
-DAY 1~6의 개발 이력과 검증 범위, 실제 측정값과 문제 해결 사례는 [포트폴리오 문서](docs/portfolio/project_overview.md)에 정리했습니다. 새 작업의 기록 방법은 [개발 일지 관리](docs/development/README.md)를 참고하세요.
+STEP 1~6의 개발 이력과 검증 범위, 실제 측정값과 문제 해결 사례는 [포트폴리오 문서](docs/portfolio/project_overview.md)에 정리했습니다. 새 작업의 기록 방법은 [개발 일지 관리](docs/development/README.md)를 참고하세요.

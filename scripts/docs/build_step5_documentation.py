@@ -254,7 +254,7 @@ def main():
         sections.append(content.strip())
 
     add(f"""
-# CultureFlow DAY 5
+# CultureFlow STEP 5
 
 ## RAG 및 AI 추천 서비스 기술 문서
 
@@ -864,7 +864,7 @@ Gold 원천 데이터가 비어 있는 경우
     add("""
 ## 14. 결론
 
-CultureFlow DAY 5에서는 데이터 검색, 개인화 추천,
+CultureFlow STEP 5에서는 데이터 검색, 개인화 추천,
 AI 응답 검증 및 사용자 서비스 기능을 구축했다.
 
 기존 배치 파이프라인과 CDC 파이프라인을 연결하고
@@ -896,7 +896,7 @@ Gold 데이터 변경이 벡터 인덱스와 추천 결과에
     print("[PASS] Technical document structure")
 
     technical_path = (
-        ARCHITECTURE / "day5_rag_service.md"
+        ARCHITECTURE / "step5_rag_service.md"
     )
 
     write_text(technical_path, document)
@@ -990,7 +990,7 @@ Qdrant, LangChain, Ollama, Streamlit, Docker.
 """
 
     portfolio_path = (
-        ARCHITECTURE / "day5_portfolio_summary.md"
+        ARCHITECTURE / "step5_portfolio_summary.md"
     )
 
     write_text(portfolio_path, portfolio)
@@ -998,7 +998,7 @@ Qdrant, LangChain, Ollama, Streamlit, Docker.
     completion = {
         "task": "TASK-048",
         "status": "PASS",
-        "day": 5,
+        "step": 5,
         "project": "CultureFlow",
         "service": "Culture Link",
         "implementation_range": "TASK-034 ~ TASK-047",
@@ -1043,7 +1043,7 @@ Qdrant, LangChain, Ollama, Streamlit, Docker.
     }
 
     completion_path = (
-        PROFILING / "day5_completion_report.json"
+        PROFILING / "step5_completion_report.json"
     )
 
     write_text(
@@ -1069,7 +1069,7 @@ Qdrant, LangChain, Ollama, Streamlit, Docker.
 
     print("[PASS] Completion report validation")
 
-    print("\n===== DAY 5 COMPLETION SUMMARY =====")
+    print("\n===== STEP 5 COMPLETION SUMMARY =====")
     print("DOCUMENT_SECTIONS: 14")
     print("EVIDENCE_REPORTS:", len(reports))
     print("VECTOR_TASK_EVIDENCE:", len(task_evidence))
@@ -1091,7 +1091,7 @@ Qdrant, LangChain, Ollama, Streamlit, Docker.
     print("VECTOR_AUTOMATION: PASS")
     print("DOCUMENTATION: PASS")
     print("REPORT:", completion_path)
-    print("[SUCCESS] DAY 5 documentation")
+    print("[SUCCESS] STEP 5 documentation")
 
 
 if __name__ == "__main__":

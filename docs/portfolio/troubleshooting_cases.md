@@ -8,7 +8,7 @@
 | API 수집과 표준화 | 수집 결과를 반복 적재하고 원천 행사 속성을 통일해야 함 | 당시 대안 미확인 → 수집 결과와 manifest 검증, 행사 필드·가격 표준화 | 수집 보고서 19,794건, 복구 7/7 → 원천 API 장기 SLA 미확인. E01–E03 |
 | 품질과 격리 | 오류 행이 추천·통계에 섞일 수 있음 → 원천 값이 품질 규칙을 위반 | 당시 대안 미확인 → 규칙별 오류를 기록하고 격리 | 최종 배치에서 56건 격리 → 모든 이상 유형의 탐지율 미확인. E02–E03 |
 | Iceberg MERGE | 배치 재시도와 오래된 입력이 결과를 중복·역행시킬 수 있음 | 배치별 덮어쓰기는 Gold에 적용 → Silver는 키 기반 MERGE와 오래된 배치 차단 | Silver 재실행·Gold 재처리·stale 차단 검증 → 동시 작성자 부하 미확인. E03 |
-| Airflow 배치 | 과거 최초 실행 시각이 계산되고 순서 검증이 필요함 → 시작 시각과 스케줄 설정 | 당시 대안 미확인 → 최초 정기 실행 시각을 명시하고 실행 이력과 재시도 구성 | 수동 E2E 성공 및 재시도 통합 실행 2회 → DAY 3 정기 운영 SLA 미확인. E03 |
+| Airflow 배치 | 과거 최초 실행 시각이 계산되고 순서 검증이 필요함 → 시작 시각과 스케줄 설정 | 당시 대안 미확인 → 최초 정기 실행 시각을 명시하고 실행 이력과 재시도 구성 | 수동 E2E 성공 및 재시도 통합 실행 2회 → STEP 3 정기 운영 SLA 미확인. E03 |
 | Kafka·Debezium CDC | 변경 이벤트의 한글 손상 → MySQL CLI 문자셋 | 당시 대안 미확인 → utf8mb4 지정, Bronze 원본과 변경 이력 유지 | MySQL–Silver 비교 불일치 0건 → 합성 데이터 범위. E04 |
 | Structured Streaming 복구 | MERGE에서 임시 뷰를 찾지 못함 → micro-batch와 MERGE의 SparkSession 불일치 | 당시 대안 미확인 → 동일 세션에서 MERGE하고 체크포인트·오프셋 키로 재실행 | 체크포인트 및 커밋 장애 복구 통과 → 장시간 장애 주입 미확인. E04 |
 | CDC 정합성 | 이력과 현재 상태가 부분 커밋으로 어긋날 수 있음 | 당시 대안 미확인 → 이력과 현재 상태를 독립 검증하고 재실행 후 원본과 대조 | Gold SQL 7/7, Spark 변환 8/8 → 한정된 테스트 데이터. E04 |
@@ -22,4 +22,4 @@
 | 보안·운영 모니터링 | 내부 포트와 운영 상태를 점검해야 함 | 당시 대안 미확인 → 루프백 포트 바인딩, 운영 CLI와 상태·자원 점검 | 네트워크 및 운영 체크 각각 12/12 → 외부 도달성·스트레스 미확인. E08, E10 |
 | 외부 배포와 CI/CD | 외부 시연 URL과 재현 가능한 배포 경로 필요 | 기존 UI 연결과 시연 UI 분리 비교 → 전용 시연 DB와 이메일 인증 HTTPS 선택 | 비인증 차단 확인 → 인증 후 브라우저 시연 및 CI/CD 미검증. E12, E14 |
 
-실패 원본은 로컬 `docs/profiling/`에 보존한다. 문자셋은 `inc006_cdc_encoding_failure.txt`, SparkSession은 `inc008_streaming_session_failure.txt`, 테스트 테이블 DDL 호환 오류는 `inc009_create_table_like_failure.txt`, Silver 검증 불일치는 `inc010_silver_schema_count_failure.txt`를 참조한다. 당시 기록에는 INC-010의 수동 기대값 대신 스키마 속성을 비교한 수정 내용이 남아 있다. [CDC 장애 기록](../architecture/day4_cdc_pipeline.md)
+실패 원본은 로컬 `docs/profiling/`에 보존한다. 문자셋은 `inc006_cdc_encoding_failure.txt`, SparkSession은 `inc008_streaming_session_failure.txt`, 테스트 테이블 DDL 호환 오류는 `inc009_create_table_like_failure.txt`, Silver 검증 불일치는 `inc010_silver_schema_count_failure.txt`를 참조한다. 당시 기록에는 INC-010의 수동 기대값 대신 스키마 속성을 비교한 수정 내용이 남아 있다. [CDC 장애 기록](../architecture/step4_cdc_pipeline.md)
