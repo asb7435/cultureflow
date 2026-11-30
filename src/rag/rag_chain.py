@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import time
 
 from dataclasses import asdict
@@ -30,6 +31,13 @@ from response_validator import (
 LOGGER = logging.getLogger(__name__)
 
 GENERATION_MODEL = "qwen2.5:1.5b"
+
+STAY_HOME_REQUEST = re.compile(
+    r"(?:(?:나|나는|난|저|저는|전)\s*)?"
+    r"(?:(?:그냥|걍)\s*)?"
+    r"집에(?:서)?\s*(?:(?:그냥|걍)\s*)?"
+    r"(?:있고|쉬고)\s*싶(?:은데(?:요)?|어요|어|습니다|다|네요)?[.!…]*"
+)
 
 GENERATION_DIGEST = (
     "65ec06548149b04c096a120e4a6da9d"
@@ -426,6 +434,14 @@ class RagChain:
                 "CLARIFICATION_REQUIRED",
                 "검색 조건을 다시 입력해주세요.",
                 error_code=str(error)
+            )
+
+        if STAY_HOME_REQUEST.fullmatch(parsed.original_query):
+            return self.build_response(
+                started,
+                "EMPTY",
+                "그럼 추천할 수가 없어요. "
+                "하고 싶으신 문화생활이 있다면 다시 챗 해주시길 바래요.",
             )
 
         filters = self.serialize_filters(

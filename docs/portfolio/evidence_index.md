@@ -21,3 +21,5 @@
 | E15 | 게스트 전용 공개 HTTPS 및 Streamlit 연결 | [공개 전환 일지](../development/DEPLOY-002.md) | `development/DEPLOY-002-81glslj3/`, `development/DEPLOY-002-5nyk0bml/` |
 | E16 | 공개 링크 초기 HTML 미리보기, 배너 전달 및 헬스 | [공유 배너 일지](../development/DEPLOY-003.md) | `development/DEPLOY-003-icvf97la/`, `development/DEPLOY-003-vxvd69a0/` |
 | E17 | 세션별 데모 로그인과 GitHub Pages 소개 | [작업 일지](../development/DEPLOY-004.md) | `development/DEPLOY-004-sed9mlbk/`, `development/DEPLOY-004-lxslsbjz/` |
+| E18 | 일반 회원가입, 로그인 잠금 및 세션 회귀 | [인증 작업 일지](../development/AUTH-001.md) | `development/AUTH-001-9nbbd9jh/` |
+| E19 | 추천 비요청 안내와 기존 검색 경로 회귀 | [RAG 작업 일지](../development/RAG-001.md) | `development/RAG-001-rkctbfgq/` |

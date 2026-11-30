@@ -209,7 +209,18 @@ def main():
 
     print("[PASS] TC08 LLM fallback")
 
-    print("REGRESSION_TESTS: 8/8 PASS")
+    for question in ("나 걍 집에 있고싶은데", "저는 그냥 집에서 쉬고 싶어요."):
+        result = guard.answer(question)
+        assert result["status"] == "EMPTY"
+        assert result["sources"] == []
+        assert result["answer"] == (
+            "그럼 추천할 수가 없어요. "
+            "하고 싶으신 문화생활이 있다면 다시 챗 해주시길 바래요."
+        )
+    assert chain.answer("집에서 볼 만한 무료 전시 추천")["status"] == "SUCCESS"
+
+    print("[PASS] TC09 Intent to stay home")
+    print("REGRESSION_TESTS: 9/9 PASS")
 
     print("[SUCCESS] RAG regression tests")
 
