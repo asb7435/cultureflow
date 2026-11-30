@@ -99,6 +99,11 @@ footer {
     border-right: 1px solid var(--line);
 }
 
+[data-testid="stSidebar"][data-collapsed="false"] {
+    min-width: min(240px, 85vw) !important;
+    max-width: min(340px, 85vw) !important;
+}
+
 [data-testid="stSidebarUserContent"] {
     display: flex;
     flex-direction: column;
@@ -420,6 +425,10 @@ footer {
 
 /* Chat */
 
+[class*="st-key-cl_assistant_message_"] [data-testid^="stChatMessageAvatar"] {
+    display: none;
+}
+
 .st-key-cl_chat {
     max-width: 880px;
     margin: 0 auto;
@@ -565,9 +574,6 @@ footer {
         font-size: 14px;
     }
 
-    [data-testid="stSidebar"] {
-        max-width: 85vw !important;
-    }
 }
 
 @media (max-width: 480px) {
@@ -780,18 +786,18 @@ footer {
     width: 100%;
     max-width: 440px;
     margin: 0 auto;
-    padding-top: 18px;
+    padding-top: 0;
 }
 
 .cl-auth-heading {
     text-align: center;
-    padding: 24px 10px;
+    padding: 8px 10px 10px;
 }
 
 .cl-auth-logo {
     width: 54px;
     height: 54px;
-    margin: 0 auto 18px;
+    margin: 0 auto 10px;
     display: grid;
     place-items: center;
 }
@@ -847,10 +853,6 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .st-key-cl_auth {
-        padding-top: 8px;
-    }
-
     .st-key-cl_auth [data-testid="stForm"],
     .st-key-cl_explore [data-testid="stForm"] {
         padding: 14px;

@@ -190,8 +190,7 @@ def render_sidebar():
     sidebar_ui(
         DEMO_MODE,
         open_archive,
-        change_user,
-        allow_signup=not (DEMO_LOGIN or GUEST_ONLY),
+        change_user
     )
 
 
@@ -606,16 +605,14 @@ def render_chat():
                     st.text(message["content"])
 
         else:
-            with st.chat_message(
-                "assistant",
-                avatar=":material/auto_awesome:"
+            with st.container(
+                key=f"cl_assistant_message_{position}"
             ):
-                st.caption("컬처링크")
-
-                render_response(
-                    message["result"],
-                    message["id"]
-                )
+                with st.chat_message("assistant"):
+                    render_response(
+                        message["result"],
+                        message["id"]
+                    )
 
     question = st.chat_input(
         "다른 문화생활도 찾아볼까요?",

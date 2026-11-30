@@ -12,11 +12,6 @@ def navigate(page):
     st.session_state.page = page
 
 
-def open_signup():
-    st.session_state.auth_mode = "signup"
-    navigate("login")
-
-
 def render_brand():
     st.html(
         f"""
@@ -77,7 +72,7 @@ def render_navigation():
         )
 
 
-def render_history(open_archive, height):
+def render_history(open_archive):
     st.html(
         '<div class="cl-sidebar-section">'
         '최근 채팅'
@@ -87,7 +82,7 @@ def render_history(open_archive, height):
     archives = st.session_state.archives
 
     with st.container(
-        height=height,
+        height=260,
         border=False,
         key="cl_sidebar_history"
     ):
@@ -172,28 +167,17 @@ def render_settings():
 def render_sidebar(
     demo_mode,
     open_archive,
-    change_user,
-    *,
-    allow_signup=False,
+    change_user
 ):
-    show_signup = allow_signup and not current_user()
     with st.sidebar:
         with st.container(
             key="cl_sidebar_top"
         ):
             render_brand()
-            if show_signup:
-                st.button(
-                    "회원가입",
-                    icon=":material/person_add:",
-                    key="signup_page",
-                    width="stretch",
-                    on_click=open_signup,
-                )
             render_navigation()
             st.divider()
 
-        render_history(open_archive, height=210 if show_signup else 260)
+        render_history(open_archive)
 
         with st.container(
             key="cl_sidebar_bottom"

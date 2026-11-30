@@ -143,21 +143,13 @@ def main():
         verify(app)
 
         assert app.session_state.auth_user is None
+        assert all(button.key != "signup_page" for button in app.sidebar.button)
 
         print("[PASS] TC01 Guest session")
 
         open_login(app)
 
         print("[PASS] TC02 Login navigation")
-
-        app.button(key="auth_home").click().run()
-        verify(app)
-        app.button(key="signup_page").click().run()
-        verify(app)
-        assert app.session_state.page == "login"
-        assert app.session_state.auth_mode == "signup"
-        app.button(key="show_login").click().run()
-        verify(app)
 
         app.button(
             key="show_signup"
