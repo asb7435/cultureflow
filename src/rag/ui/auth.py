@@ -47,6 +47,10 @@ def render_login():
 
     st.subheader("로그인")
 
+    registered_email = st.session_state.pop("auth_registered_email", None)
+    if registered_email is not None:
+        st.session_state.login_email = registered_email
+
     st.caption(
         "나만의 문화생활을 이어가세요."
     )
@@ -160,9 +164,7 @@ def render_signup():
         )
 
         st.caption(
-            "비밀번호는 12자 이상 입력해주세요. "
-            "포트폴리오 시연에는 실제 개인정보 대신 "
-            "테스트용 정보를 사용해주세요."
+            "비밀번호는 12자 이상 입력해주세요."
         )
 
         submitted = st.form_submit_button(
@@ -183,7 +185,7 @@ def render_signup():
 
             try:
 
-                SecureAuthService().register(
+                account = SecureAuthService().register(
                     name,
                     email,
                     password
@@ -211,6 +213,7 @@ def render_signup():
 
             else:
 
+                st.session_state.auth_registered_email = account["email"]
                 st.session_state.auth_mode = (
                     "login"
                 )

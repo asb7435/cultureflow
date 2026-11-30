@@ -770,7 +770,9 @@ def main():
 
     render_sidebar()
 
-    if GUEST_ONLY and not DEMO_LOGIN:
+    if DEMO_LOGIN:
+        render_header(new_chat, allow_signup=False)
+    elif GUEST_ONLY:
         render_header(new_chat, allow_auth=False)
     else:
         render_header(new_chat)

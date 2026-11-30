@@ -147,6 +147,15 @@ def main():
 
         print("[PASS] TC02 Login navigation")
 
+        app.button(key="auth_home").click().run()
+        verify(app)
+        app.button(key="signup_page").click().run()
+        verify(app)
+        assert app.session_state.page == "login"
+        assert app.session_state.auth_mode == "signup"
+        app.button(key="show_login").click().run()
+        verify(app)
+
         app.button(
             key="show_signup"
         ).click().run()
@@ -182,6 +191,8 @@ def main():
             app.session_state.auth_mode
             == "login"
         )
+
+        assert app.text_input(key="login_email").value == email
 
         print("[PASS] TC04 Actual registration")
 
