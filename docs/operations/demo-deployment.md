@@ -1,0 +1,26 @@
+# CultureLink 외부 HTTPS 시연
+
+## 구성
+
+`cultureflow-demo`는 기존 검색 인프라의 Trino, Qdrant, Ollama를 사용한다. 로그인과 채팅 저장에는 새 MySQL 서비스와 전용 볼륨을 사용한다. 기존 운영 컨테이너의 기동이나 볼륨 변경 없이 연결한다. 시연 DB에는 호스트 포트가 없고 UI는 루프백에만 바인딩한다. 기존 추천 특징과 시연 사용자 ID의 충돌을 피하기 위해 시연 계정의 시작 ID를 별도로 지정하며 행동 추적을 끈다.
+
+`data/demo/.env`에 서로 다른 `DEMO_MYSQL_PASSWORD`와 `DEMO_MYSQL_ROOT_PASSWORD`를 설정하고 파일 권한을 600으로 제한한다. 시연 사용자 계정에는 합성 사용자 정보를 사용한다.
+
+```bash
+docker compose --env-file data/demo/.env -f docs/operations/demo.compose.yml config --quiet
+docker compose --env-file data/demo/.env -f docs/operations/demo.compose.yml up -d --wait
+curl -fsS http://127.0.0.1:18502/_stcore/health
+```
+
+Cloudflare Quick Tunnel의 이메일 PIN 허용 목록에 초대 대상을 지정하고 루프백 UI만 연결한다. 터널 프로세스를 다시 시작하면 URL이 바뀔 수 있다. URL과 허용 이메일은 운영 기록에 로컬로 보관한다. 브라우저 시연은 PIN 접근, Streamlit 연결, 행사 검색 및 합성 계정 사용을 확인한다.
+
+외부 접근을 중지할 때는 시연 터널 컨테이너만 중지한다. 이전 애플리케이션 이미지로 복구할 때는 시연 Compose의 UI 이미지만 교체하고 헬스체크와 인증 차단을 다시 확인한다. 시연 DB 볼륨은 보존한다.
+
+## CI/CD 설계
+
+- PR에서 네트워크가 필요 없는 테스트, Compose 정적 검증, 공개 파일의 시크릿 검사를 실행한다. 라이브 백엔드 테스트는 전용 시연 호스트에서 별도로 실행한다.
+- `main`의 검증된 커밋으로 CultureLink 이미지를 빌드해 커밋 SHA로 식별한다.
+- 배포는 승인된 GitHub Actions 환경에서 실행하고, 배포 계정에는 시연 프로젝트에 필요한 권한만 부여한다. 운영 Docker가 있는 호스트에서 외부 PR 코드를 실행하지 않는다.
+- 시연 UI만 새 이미지로 교체한 뒤 로컬 헬스체크와 HTTPS 접근 제한을 검사한다. 실패 시 직전 이미지로 돌아가고 시연 DB 볼륨을 유지한다.
+
+CI/CD 워크플로 연결은 후속 작업이다.

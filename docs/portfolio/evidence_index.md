@@ -16,3 +16,5 @@
 | E10 | 컨테이너 인증·채팅·즐겨찾기·행동과 운영 통합 | [인증 E2E](../../tests/test_container_auth_e2e.py), [피드백 E2E](../../tests/test_container_feedback_e2e.py) | `container_auth_e2e_report.json`, `container_chat_favorite_e2e_report.json`, `container_feedback_e2e_report.json`, `container_e2e_final_report.json`, `task052_completion_report.json` |
 | E11 | UI v2 로컬 배포와 체크 범위 | [UI 코드](../../src/rag/ui/), [배포 코드](../../scripts/deployment/deploy_ui_v2.py) | `ui_final_v2_report.json`, `ui_v2_deployment_report.json` |
 | E12 | 최초 GitHub 게시 | Git 커밋 `09f12d1095cd2b12e7ea74cb24206a5096640c64` | 원격 `refs/heads/main`과 로컬 HEAD 대조 기록 |
+| E13 | 회귀 재검증 11개 파일과 한국어 날짜 기대값 갱신 | [회귀 일지](../development/REG-001.md) | `development/REG-001-en3ab79r/`, `development/REG-001-no_siavq/` |
+| E14 | 격리 시연 DB, HTTPS 비인증 차단과 운영 UI 헬스 | [배포 일지](../development/DEPLOY-001.md), [시연 구성](../operations/demo-deployment.md) | `development/DEPLOY-001-mmxijfo6/`, `development/DEPLOY-001-l3id10xn/` |

@@ -1,0 +1,63 @@
+name: cultureflow-demo
+
+services:
+  demo-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: cultureflow_app
+      MYSQL_USER: cultureflow_app
+      MYSQL_PASSWORD: ${DEMO_MYSQL_PASSWORD:?Demo password required}
+      MYSQL_ROOT_PASSWORD: ${DEMO_MYSQL_ROOT_PASSWORD:?Demo root password required}
+    volumes:
+      - demo_mysql:/var/lib/mysql
+      - ../../sql/ddl/mysql:/docker-entrypoint-initdb.d/ddl:ro
+      - ./demo-init.sh:/docker-entrypoint-initdb.d/010-demo.sh:ro
+    networks:
+      - demo-data
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 768m
+    restart: unless-stopped
+
+  demo-ui:
+    image: cultureflow/culturelink:1.0.0
+    pull_policy: never
+    environment:
+      TZ: Asia/Seoul
+      CULTUREFLOW_TRINO_HOST: trino
+      CULTUREFLOW_TRINO_PORT: "8080"
+      CULTUREFLOW_QDRANT_URL: http://qdrant:6333
+      CULTUREFLOW_OLLAMA_URL: http://ollama:11434
+      CULTURELINK_MYSQL_HOST: demo-mysql
+      CULTURELINK_MYSQL_PORT: "3306"
+      CDC_MYSQL_APP_PASSWORD: ${DEMO_MYSQL_PASSWORD:?Demo password required}
+      CULTURELINK_ACTIVITY_TRACKING: "0"
+      CULTURELINK_DEMO_MODE: "0"
+    ports:
+      - "127.0.0.1:18502:8501"
+    networks:
+      - demo-data
+      - cultureflow-runtime
+    depends_on:
+      demo-mysql:
+        condition: service_healthy
+    user: "10001:10001"
+    mem_limit: 512m
+    cpus: 1.0
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+networks:
+  demo-data:
+    internal: true
+  cultureflow-runtime:
+    external: true
+    name: cultureflow_cultureflow-network
+
+volumes:
+  demo_mysql:

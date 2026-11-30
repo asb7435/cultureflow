@@ -20,6 +20,6 @@
 | 행동 피드백 | 활동이 추천에 반영되기까지 MySQL·CDC·Gold 경계를 통과해야 함 | 당시 대안 미확인 → 합성 행동으로 특징 갱신과 점수 변화 추적 | 컨테이너 재개 검증 12/12, 피드백 확인 → 최초 전체 수명주기 미확인. E06, E10 |
 | Docker 서비스 | 호스트와 컨테이너에서 접속 설정이 달라 서비스 기동을 검증해야 함 | 호스트 기본값과 컨테이너 환경 설정 지원 → 전용 이미지·헬스체크·백엔드 연결 검사 | 로컬 컨테이너 RAG 6/6 → 브라우저 경로 미확인. E09 |
 | 보안·운영 모니터링 | 내부 포트와 운영 상태를 점검해야 함 | 당시 대안 미확인 → 루프백 포트 바인딩, 운영 CLI와 상태·자원 점검 | 네트워크 및 운영 체크 각각 12/12 → 외부 도달성·스트레스 미확인. E08, E10 |
-| 외부 배포와 CI/CD | 외부 시연 URL과 재현 가능한 배포 경로 필요 | 검토 예정 → 접근 제어 HTTPS 및 배포 승인·롤백을 운영 작업에서 검증할 예정 | GitHub 최초 게시 확인 → 외부 URL 및 CI/CD 미구성. E12 |
+| 외부 배포와 CI/CD | 외부 시연 URL과 재현 가능한 배포 경로 필요 | 기존 UI 연결과 시연 UI 분리 비교 → 전용 시연 DB와 이메일 인증 HTTPS 선택 | 비인증 차단 확인 → 인증 후 브라우저 시연 및 CI/CD 미검증. E12, E14 |
 
 실패 원본은 로컬 `docs/profiling/`에 보존한다. 문자셋은 `inc006_cdc_encoding_failure.txt`, SparkSession은 `inc008_streaming_session_failure.txt`, 테스트 테이블 DDL 호환 오류는 `inc009_create_table_like_failure.txt`, Silver 검증 불일치는 `inc010_silver_schema_count_failure.txt`를 참조한다. 당시 기록에는 INC-010의 수동 기대값 대신 스키마 속성을 비교한 수정 내용이 남아 있다. [CDC 장애 기록](../architecture/day4_cdc_pipeline.md)

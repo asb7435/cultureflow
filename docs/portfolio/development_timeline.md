@@ -14,3 +14,7 @@
 | 최초 GitHub 게시 | 공개 저장소의 `main`에 255개 파일의 최초 커밋 게시 | 원격과 로컬 `09f12d1` 일치 확인. 외부 HTTPS 서비스는 미배포. E12 |
 
 [증적 인덱스](evidence_index.md) · [실측 수치](achievement_metrics.md) · [문제 해결 사례](troubleshooting_cases.md)
+
+## 외부 시연 배포
+
+2026-11-30 KST 외부 HTTPS 시연 URL을 개설했다. 기존 검색 인프라를 사용하고 시연 계정 저장소는 별도 DB로 구성했다. 비인증 차단과 로컬 양쪽 UI 헬스체크를 확인했다. PIN 인증 이후 브라우저 시연은 미확인이다. [배포 일지](../development/DEPLOY-001.md)
