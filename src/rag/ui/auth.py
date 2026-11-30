@@ -2,6 +2,7 @@ import logging
 
 import streamlit as st
 
+from ui.brand import BRAND_MARK
 from auth_service import AuthError
 from secure_auth_service import SecureAuthService
 
@@ -242,9 +243,9 @@ def render_auth():
     with st.container(key="cl_auth"):
 
         st.html(
-            """
+            f"""
             <div class="cl-auth-heading">
-                <div class="cl-auth-logo">✦</div>
+                <div class="cl-auth-logo">{BRAND_MARK}</div>
                 <h1>컬처링크</h1>
                 <p>당신의 취향에 맞는 문화생활</p>
             </div>

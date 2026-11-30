@@ -2,6 +2,8 @@ import html
 
 import streamlit as st
 
+from ui.brand import BRAND_MARK
+
 from session_auth import current_user
 from ui.chat_management import render_chat_management
 
@@ -12,25 +14,10 @@ def navigate(page):
 
 def render_brand():
     st.html(
-        """
+        f"""
         <div class="cl-sidebar-brand">
             <div class="cl-sidebar-logo">
-                <svg viewBox="0 0 48 48"
-                     fill="none"
-                     aria-hidden="true">
-                    <g stroke="currentColor"
-                       stroke-width="4.5"
-                       stroke-linecap="round">
-                        <rect x="4" y="12"
-                              width="25" height="15"
-                              rx="7.5"
-                              transform="rotate(-40 16 20)"/>
-                        <rect x="19" y="21"
-                              width="25" height="15"
-                              rx="7.5"
-                              transform="rotate(-40 31 29)"/>
-                    </g>
-                </svg>
+                {BRAND_MARK}
             </div>
             <div>
                 <div class="sidebar-brand">

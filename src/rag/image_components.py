@@ -1,7 +1,7 @@
 import html
 import logging
-
 from io import BytesIO
+from random import sample
 from urllib.parse import urlsplit
 
 import requests
@@ -24,6 +24,8 @@ MAX_BYTES = 8 * 1024 * 1024
 MAX_PIXELS = 16_000_000
 
 POSTER_SIZE = (600, 800)
+FEATURED_COUNT = 6
+FEATURED_POOL_SIZE = 36
 
 FALLBACK_ICONS = {
     "전시/미술": "🎨",
@@ -72,7 +74,7 @@ def load_featured_events():
 
     try:
 
-        return ImageRepository().featured_events(6)
+        return ImageRepository().featured_events(FEATURED_POOL_SIZE)
 
     except Exception as error:
 
@@ -373,7 +375,18 @@ def render_poster(source):
 
 def render_featured_events():
 
-    events = load_featured_events()
+    pool = {row["event_key"]: row for row in load_featured_events()}
+    keys = st.session_state.get("featured_event_keys")
+    if not keys or any(key not in pool for key in keys):
+        previous = st.session_state.get("previous_featured_event_keys", ())
+        fresh = [key for key in pool if key not in previous]
+        keys = sample(fresh, min(FEATURED_COUNT, len(fresh)))
+        remaining = [key for key in previous if key in pool]
+        keys.extend(sample(remaining, min(FEATURED_COUNT - len(keys), len(remaining))))
+        st.session_state.featured_event_keys = keys
+        st.session_state.previous_featured_event_keys = keys
+
+    events = [pool[key] for key in keys]
 
     if not events:
         st.caption(
@@ -398,33 +411,30 @@ def render_featured_events():
 
         columns = st.columns(3)
 
-        for column, row in zip(
-            columns,
-            events[offset:offset + 3]
+        for index, (column, row) in enumerate(
+            zip(columns, events[offset:offset + 3]), start=offset
         ):
 
             with column:
 
-                with st.container(border=True):
+                with st.container(
+                    key=f"cl_featured_card_{index}",
+                    border=True,
+                ):
 
                     render_poster(row)
 
-                    st.caption(
-                        row.get("category")
-                        or "문화행사"
-                    )
-
-                    st.text(row["title"])
-
-                    st.caption(
-                        row.get("district")
-                        or "지역 확인 필요"
-                    )
-
-                    st.text(
-                        ContextBuilder.format_price(
-                            row
-                        )
+                    category = html.escape(row.get("category") or "문화행사")
+                    title = html.escape(row["title"])
+                    district = html.escape(row.get("district") or "지역 확인 필요")
+                    price = html.escape(ContextBuilder.format_price(row))
+                    st.html(
+                        f'<div class="cl-featured-details">'
+                        f'<p class="cl-featured-meta" title="{category}">{category}</p>'
+                        f'<h3 class="cl-featured-title" title="{title}">{title}</h3>'
+                        f'<p class="cl-featured-meta" title="{district}">{district}</p>'
+                        f'<p class="cl-featured-price" title="{price}">{price}</p>'
+                        '</div>'
                     )
 
                     url = (
@@ -442,4 +452,11 @@ def render_featured_events():
                             "행사 안내",
                             url,
                             width="stretch"
+                        )
+                    else:
+                        st.button(
+                            "행사 안내",
+                            key=f"featured_unavailable_{index}",
+                            disabled=True,
+                            width="stretch",
                         )

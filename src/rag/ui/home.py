@@ -1,5 +1,7 @@
 import streamlit as st
 
+from ui.brand import BRAND_MARK
+
 from image_components import render_featured_events
 
 
@@ -50,26 +52,11 @@ PLACEHOLDER = (
 def render_hero():
 
     st.html(
-        """
+        f"""
         <section class="cl-hero">
 
             <div class="cl-brand-pill">
-                <svg viewBox="0 0 48 48"
-                     fill="none"
-                     aria-hidden="true">
-                    <g stroke="currentColor"
-                       stroke-width="4.5"
-                       stroke-linecap="round">
-                        <rect x="4" y="12"
-                              width="25" height="15"
-                              rx="7.5"
-                              transform="rotate(-40 16 20)"/>
-                        <rect x="19" y="21"
-                              width="25" height="15"
-                              rx="7.5"
-                              transform="rotate(-40 31 29)"/>
-                    </g>
-                </svg>
+                {BRAND_MARK}
                 CultureLink
             </div>
 

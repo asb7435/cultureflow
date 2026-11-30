@@ -48,6 +48,7 @@ from session_auth import (
 
 
 from ui.sidebar import render_sidebar as sidebar_ui
+from ui.brand import BRAND_ICON
 from ui.header import render_header
 from ui.home import render_home as home_ui
 from ui.auth import render_auth
@@ -101,7 +102,7 @@ QUICK_PROMPTS = (
 
 st.set_page_config(
     page_title="컬처링크 | Culture Link",
-    page_icon="🔗",
+    page_icon=BRAND_ICON,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -782,6 +783,8 @@ def main():
     render_favorite_notice()
 
     page = st.session_state.page
+    if page != "chat" or st.session_state.messages:
+        st.session_state.pop("featured_event_keys", None)
 
     if page == "login" and DEMO_LOGIN:
         st.subheader("데모 로그인")

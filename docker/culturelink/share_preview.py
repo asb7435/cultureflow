@@ -3,6 +3,7 @@
 import re
 import shutil
 import sys
+from base64 import b64encode
 from html import escape
 from pathlib import Path
 
@@ -51,6 +52,11 @@ def configure_preview(origin):
     if html.count("</head>") != 1 or "<title>Streamlit</title>" not in html:
         raise RuntimeError("Streamlit HTML template changed.")
     html = html.replace("<title>Streamlit</title>", f"<title>{title}</title>", 1)
+    icon = b64encode(Path("/app/assets/culturelink-icon.svg").read_bytes()).decode("ascii")
+    favicon = 'href="./favicon.png"'
+    if favicon not in html:
+        raise RuntimeError("Streamlit favicon template changed.")
+    html = html.replace(favicon, f'href="data:image/svg+xml;base64,{icon}"', 1)
     html = html.replace("</head>", "\n".join(tags) + "\n</head>", 1)
     template.write_text(html, encoding="utf-8")
 

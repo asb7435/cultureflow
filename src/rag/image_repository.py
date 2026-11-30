@@ -78,7 +78,7 @@ class ImageRepository:
 
         if (
             type(limit) is not int
-            or not 1 <= limit <= 12
+            or not 1 <= limit <= 36
         ):
             raise ValueError("INVALID_LIMIT")
 

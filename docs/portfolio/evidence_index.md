@@ -23,3 +23,4 @@
 | E17 | 세션별 데모 로그인과 GitHub Pages 소개 | [작업 일지](../development/DEPLOY-004.md) | `development/DEPLOY-004-sed9mlbk/`, `development/DEPLOY-004-lxslsbjz/` |
 | E18 | 일반 회원가입, 로그인 잠금 및 세션 회귀 | [인증 작업 일지](../development/AUTH-001.md) | `development/AUTH-001-9nbbd9jh/` |
 | E19 | 추천 비요청 안내와 기존 검색 경로 회귀 | [RAG 작업 일지](../development/RAG-001.md) | `development/RAG-001-rkctbfgq/` |
+| E20 | 홈 카드 순환과 컬처링크 탭 아이콘 | [UI 작업 일지](../development/UI-001.md) | `development/UI-001-f_qinlk_/`, `development/UI-001-0r3i5kd5/` |
