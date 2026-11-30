@@ -29,3 +29,5 @@
 | E23 | 모바일 로그인 실패 후 재입력 | [로그인 일지](../development/AUTH-004.md) | `development/AUTH-004-1e3gv46x/` |
 | E24 | 홈 추천 버튼·프롬프트 순서와 제작자 표기 | [홈 UI 일지](../development/UI-005.md) | `development/UI-005-0zjo09ee/` |
 | E25 | 비밀번호 재설정 토큰 보안·발급 제한·해시 변경 경로 | [재설정 코드](../../src/rag/secure_auth_service.py), [회귀 테스트](../../tests/test_password_reset_service.py), [작업 일지](../development/AUTH-006.md) | `development/AUTH-006-*/` (SMTP/DB 경계 모의 테스트) |
+| E26 | 시연 DB 마이그레이션·UI 배포 및 실제 DB 재설정·만료·재사용 검증 | [통합 테스트](../../tests/test_password_reset_integration.py), [운영 안내](../operations/password-recovery.md) | `development/AUTH-006-99_rsi0d/`, `development/AUTH-006-enfjxprl/`, `development/AUTH-006-2o9x5aqp/` (실제 DB, SMTP만 모의 처리) |
+| E27 | 제출 콜백 보완·빈 이메일 거부·공개 모바일/데스크톱 재설정 화면 검증 | [후속 일지](../development/AUTH-006.md), [입력 회귀 테스트](../../tests/test_password_reset_service.py) | `development/AUTH-006-3k0kip_s/` (8/8), `development/AUTH-006-pq3ibr9k/` (실제 DB 7개 항목), `development/AUTH-006-mohi96i8/` (1280px·390px), `development/AUTH-006-oihlt_ci/` (최종 빌드) |

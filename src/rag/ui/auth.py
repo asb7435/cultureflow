@@ -251,32 +251,43 @@ def render_signup():
     )
 
 
+def submit_password_reset_request():
+    try:
+        SecureAuthService().request_password_reset(
+            st.session_state.get("password_reset_email", "")
+        )
+    except AuthError as error:
+        st.session_state.password_reset_request_error = ERROR_MESSAGES.get(
+            str(error), "요청을 처리할 수 없습니다."
+        )
+    except Exception as error:
+        LOGGER.warning("Password reset request failed: %s", type(error).__name__)
+        st.session_state.password_reset_request_error = (
+            "이메일 요청을 처리하지 못했습니다. 잠시 후 다시 시도해주세요."
+        )
+    else:
+        st.session_state.auth_notice = (
+            "가입된 이메일이라면 재설정 메일을 요청했습니다. "
+            "받지 못했다면 잠시 후 다시 요청해주세요."
+        )
+        st.session_state.auth_mode = "login"
+
+
 def render_password_reset_request():
     st.subheader("비밀번호 찾기")
     st.caption("가입한 이메일로 비밀번호 재설정 링크를 보내드려요.")
+    error_message = st.session_state.pop("password_reset_request_error", None)
+    if error_message:
+        st.error(error_message)
     with st.form("culturelink_password_reset_request"):
-        email = st.text_input(
+        st.text_input(
             "이메일", placeholder="name@example.com", max_chars=254,
             key="password_reset_email"
         )
-        submitted = st.form_submit_button(
-            "재설정 링크 보내기", type="primary", width="stretch"
+        st.form_submit_button(
+            "재설정 링크 보내기", type="primary", width="stretch",
+            on_click=submit_password_reset_request,
         )
-    if submitted:
-        try:
-            SecureAuthService().request_password_reset(email)
-        except AuthError as error:
-            st.error(ERROR_MESSAGES.get(str(error), "요청을 처리할 수 없습니다."))
-        except Exception as error:
-            LOGGER.warning("Password reset request failed: %s", type(error).__name__)
-            st.error("이메일 요청을 처리하지 못했습니다. 잠시 후 다시 시도해주세요.")
-        else:
-            st.session_state.auth_notice = (
-                "가입된 이메일이라면 재설정 메일을 요청했습니다. "
-                "받지 못했다면 잠시 후 다시 요청해주세요."
-            )
-            st.session_state.auth_mode = "login"
-            st.rerun()
     st.button(
         "로그인으로 돌아가기", key="reset_back_login", type="tertiary",
         on_click=set_mode, args=("login",)

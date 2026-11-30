@@ -180,6 +180,10 @@ class PasswordResetServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(AuthError, "INVALID_PASSWORD"):
             SecureAuthService().reset_password("a" * 43, "short")
 
+    def test_empty_email_request_is_rejected(self):
+        with self.assertRaisesRegex(AuthError, "INVALID_EMAIL"):
+            SecureAuthService().request_password_reset("")
+
     def test_login_screen_opens_email_reset_form(self):
         from unittest.mock import patch
 

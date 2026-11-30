@@ -38,10 +38,7 @@ class SecureAuthService(AuthService):
 
     def request_password_reset(self, email):
         """계정 유무를 공개하지 않고 일회용 재설정 링크를 요청한다."""
-        try:
-            normalized = normalize_email(email)
-        except AuthError:
-            return
+        normalized = normalize_email(email)
 
         host = os.getenv("CULTURELINK_SMTP_HOST", "").strip()
         username = os.getenv("CULTURELINK_SMTP_USERNAME", "").strip()
