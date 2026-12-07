@@ -7,3 +7,5 @@
 [CultureLink 시연 배포와 CI/CD 설계](demo-deployment.md)
 
 [비밀번호 재설정 메일 설정 및 운영](password-recovery.md)
+
+[기존 서비스 및 재부팅 후 복구](reboot-recovery.md)

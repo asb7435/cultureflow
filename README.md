@@ -20,7 +20,7 @@ Spark를 활용한 데이터 처리 과정에서는 날짜, 결측치, 가격 �
 - 로그인 실패 제한과 세션 만료를 적용합니다. 로그인 화면에는 비밀번호 재설정 메일 요청 및 일회용 링크 입력 흐름이 구현되어 있습니다. 실제 이메일 발송은 SMTP 설정이 필요하며, 설정·DB 적용 절차는 [비밀번호 재설정 운영 안내](docs/operations/password-recovery.md)를 참고하세요.
 - 공개 데모는 기존 검색 인프라를 사용하고 별도 MySQL DB·볼륨에 계정 데이터를 격리합니다. 내부 DB와 백엔드 포트는 외부에 직접 공개하지 않습니다.
 
-공유 도메인: [https://culturelink.kro.kr](https://culturelink.kro.kr/). 도메인의 DNS·HTTPS 연결은 복구 확인이 필요합니다. 외부 Tunnel 주소와 배포 구조는 [시연 운영 문서](docs/operations/demo-deployment.md)에서 관리합니다.
+2026-12-07 복구한 [현재 HTTPS 시연](https://strongly-converted-liberty-roughly.trycloudflare.com/)에 접속할 수 있습니다. 임시 터널 주소는 재시작 때 바뀔 수 있습니다. 공유 도메인 [https://culturelink.kro.kr](https://culturelink.kro.kr/)의 HTTP 이동 대상은 갱신했지만 도메인 자체의 HTTPS는 GitHub 인증서 발급 오류로 미복구 상태입니다. [복구 결과와 재부팅 절차](docs/operations/reboot-recovery.md)를 참고하세요.
 
 ## 아키텍처
 

@@ -38,3 +38,5 @@ GitHub Pages의 `gh-pages`에는 공유 HTML, 공개 배너, 탭 아이콘과 `.
 ## 공개 공유 도메인
 
 공유 주소는 `culturelink.kro.kr`이다. DNS CNAME은 `asb7435.github.io`를 가리키고, GitHub Pages는 `gh-pages` 루트를 게시한다. 공유 HTML은 새 도메인을 미리보기 주소와 이미지 주소로 사용한다. 공개 앱을 여는 대상은 시연 서비스의 현재 HTTPS 주소다.
+
+2026-12-07 기존 터널 만료 후 승인받아 새 터널을 발급하고 Pages 이동 대상을 갱신했다. 공유 도메인은 HTTP 이동이 정상이지만 HTTPS 인증서 `bad_authz` 오류가 남아 있다. 새 앱 HTTPS·WebSocket과 실제 검색·계정 기능은 복구했다. [현재 결과와 재부팅 복구 절차](reboot-recovery.md)를 따른다.

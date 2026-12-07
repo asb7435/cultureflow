@@ -5,3 +5,4 @@
 - [배치 스케줄 오류](../architecture/step3_batch_orchestration.md#9-incident-analysis)
 - [CDC 장애와 복구](../architecture/step4_cdc_pipeline.md#12-장애-해결-사례)
 - [면접용 문제 해결 사례](../portfolio/troubleshooting_cases.md)
+- [기존 외부 시연 서비스 복구와 남은 인증서 오류](RECOVERY-001.md)
