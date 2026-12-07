@@ -9,6 +9,7 @@ services:
   minio:
     image: pgsty/minio:latest
     container_name: cultureflow-minio
+    restart: unless-stopped
 
     command: server /data --console-address ":9001"
 
@@ -32,6 +33,7 @@ services:
   iceberg-rest:
     image: apache/iceberg-rest-fixture:latest
     container_name: cultureflow-iceberg-rest
+    restart: unless-stopped
 
     environment:
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
@@ -63,6 +65,7 @@ services:
   spark:
     image: apache/spark:3.5.3
     container_name: cultureflow-spark
+    restart: unless-stopped
 
     user: root
 
@@ -92,6 +95,7 @@ services:
   trino:
     image: trinodb/trino:484
     container_name: cultureflow-trino
+    restart: unless-stopped
 
     ports:
       - "127.0.0.1:18080:8080"
